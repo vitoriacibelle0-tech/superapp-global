@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SuperApp Global — Vitoria Melo</title>
+  <meta name="theme-color" content="#0f172a" />
+  <title>Supernova — Vitoria Melo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -36,7 +37,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-  <!-- Barra superior -->
+  <!-- Top bar -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -45,10 +46,10 @@
         </div>
         <div>
           <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
-            SuperApp Global
+            Supernova
           </span>
           <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300">
-            MVP Visual
+            Visual MVP
           </span>
         </div>
       </div>
@@ -59,7 +60,7 @@
           <span>Vitoria Melo</span>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Alternar tema"
+        <button id="themeToggle" type="button" aria-label="Toggle theme"
           class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
           <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -69,27 +70,27 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
-    <!-- Hero & Carteira Global Pay -->
+    <!-- Hero & Global Pay Wallet -->
     <section class="hero-vibrant rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 relative overflow-hidden">
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-3">
           <p class="text-xs uppercase tracking-widest font-semibold text-white/85">
-            Ecossistema Digital Integrado • @vitoriacibelle0-tech
+            Supernova Digital Ecosystem • @vitoriacibelle0-tech
           </p>
           <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-            Olá, Vitoria Melo! Tudo o que você precisa em um só lugar.
+            Welcome to Supernova, Vitoria Melo! Everything you need in one place.
           </h1>
           <p class="text-sm sm:text-base text-white/90 max-w-2xl">
-            Rede social híbrida, streaming, marketplace, delivery, mobilidade urbana, serviços verificados e carteira digital com cashback instantâneo.
+            Hybrid social network, streaming, marketplace, delivery, urban mobility, verified services, and digital wallet with instant cashback.
           </p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Módulos Integrados</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Cashback Ativo</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Entregas ao Vivo</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Integrated Modules</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Instant Cashback</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Live Tracking</span>
           </div>
         </div>
 
-        <!-- Cartão Global Pay -->
+        <!-- Global Pay Card -->
         <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -101,19 +102,19 @@
             </span>
           </div>
           <div>
-            <p class="text-xs text-white/75">Saldo disponível</p>
+            <p class="text-xs text-white/75">Available balance</p>
             <p id="walletBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">R$ 2.480,50</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button id="btnPixDemo" type="button"
               class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
               <i data-lucide="send" class="w-4 h-4"></i>
-              Enviar Pix
+              Send Pix
             </button>
             <button id="btnCashbackDemo" type="button"
               class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
               <i data-lucide="gift" class="w-4 h-4 text-amber-300"></i>
-              Resgatar Bônus
+              Claim Bonus
             </button>
           </div>
           <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
@@ -121,25 +122,25 @@
       </div>
     </section>
 
-    <!-- Navegação dos 7 Módulos -->
+    <!-- 7 Modules Navigation -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg sm:text-xl font-bold">Módulos do Ecossistema</h2>
-        <span class="text-xs text-slate-500 dark:text-slate-400">Toque em um módulo para explorar</span>
+        <h2 class="text-lg sm:text-xl font-bold">Supernova Modules</h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Tap a module to explore</span>
       </div>
 
       <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
     </section>
 
-    <!-- Painel Interativo do Módulo Selecionado -->
+    <!-- Selected Module Interactive Panel -->
     <section id="moduleDetail" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <!-- Conteúdo dinâmico via JavaScript -->
+      <!-- Dynamic content via JavaScript -->
     </section>
 
   </main>
 
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-10">
-    SuperApp Global • Protótipo Web Interativo por Vitoria Melo (@vitoriacibelle0-tech)
+    Supernova • Interactive Web Prototype by Vitoria Melo (@vitoriacibelle0-tech)
   </footer>
 
   <script>
@@ -147,127 +148,127 @@
       {
         id: 'social',
         name: 'Social',
-        subtitle: 'Rede Social Híbrida & Comunidades',
+        subtitle: 'Hybrid Social Network & Communities',
         icon: 'message-circle',
-        badge: 'Mensagens & Pix no Chat',
+        badge: 'Chat & In-Thread Pix',
         accentClass: 'from-royal to-indigoBrand',
-        description: 'Converse em chats individuais ou grupos, publique stories com produtos marcados e envie Pix diretamente durante a conversa.',
+        description: 'Chat in direct messages or groups, post stories with tagged items, and send Pix right inside conversations.',
         highlights: [
-          { title: 'Chat Inteligente', desc: 'Mensagens rápidas, grupos locais e envio de Pix direto na conversa.' },
-          { title: 'Feed & Stories', desc: 'Postagens com tags de itens do marketplace e interações em tempo real.' },
-          { title: 'Comunidades', desc: 'Espaços temáticos para recomendações, eventos e criadores.' }
+          { title: 'Smart Chat', desc: 'Fast messaging, local groups, and Pix transfers inside the chat.' },
+          { title: 'Feed & Stories', desc: 'Posts with marketplace product tags and real-time interactions.' },
+          { title: 'Communities', desc: 'Themed spaces for recommendations, events, and creators.' }
         ],
         sampleItems: [
-          { label: 'Grupo Criadores RJ', meta: '148 membros online', tag: 'Comunidade', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Story em Destaque', meta: 'Coleção Verão • Tag ativada', tag: 'Social Commerce', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+          { label: 'RJ Creators Hub', meta: '148 members online', tag: 'Community', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Featured Story', meta: 'Summer Drop • Tag active', tag: 'Social Commerce', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
         ]
       },
       {
         id: 'streaming',
         name: 'Streaming',
-        subtitle: 'Entretenimento, Áudio & Lives',
+        subtitle: 'Entertainment, Audio & Live Streams',
         icon: 'tv',
-        badge: 'Player Integrado',
+        badge: 'Unified Player',
         accentClass: 'from-violetBrand to-magentaBrand',
-        description: 'Assista filmes, séries, transmissões ao vivo e ouça podcasts em um player unificado sem sair do aplicativo.',
+        description: 'Watch movies, series, live broadcasts, and listen to podcasts in one player without leaving Supernova.',
         highlights: [
-          { title: 'Lives Interativas', desc: 'Transmissões de criadores com reação ao vivo e ofertas integradas.' },
-          { title: 'Séries & Filmes', desc: 'Catálogo sob demanda com retomada automática entre telas.' },
-          { title: 'Podcasts & Áudio', desc: 'Reprodução contínua em segundo plano enquanto você navega.' }
+          { title: 'Interactive Lives', desc: 'Creator broadcasts with live reactions and integrated offers.' },
+          { title: 'Series & Movies', desc: 'On-demand catalog with automatic resume across screens.' },
+          { title: 'Podcasts & Audio', desc: 'Continuous background playback while you browse.' }
         ],
         sampleItems: [
-          { label: 'Sessão Tech & Futuro', meta: 'Ao vivo • 1,2 mil assistindo', tag: 'Live', color: 'bg-magentaBrand/15 text-magentaBrand dark:text-fuchsia-300' },
-          { label: 'PodCast Global Cast #24', meta: '42 min • Áudio HD', tag: 'Podcast', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+          { label: 'Tech & Future Session', meta: 'Live • 1.2k watching', tag: 'Live', color: 'bg-magentaBrand/15 text-magentaBrand dark:text-fuchsia-300' },
+          { label: 'Supernova Cast #24', meta: '42 min • HD Audio', tag: 'Podcast', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
         ]
       },
       {
         id: 'ecommerce',
         name: 'E-commerce',
-        subtitle: 'Comércio Eletrônico & Marketplace',
+        subtitle: 'E-commerce & Marketplace',
         icon: 'shopping-bag',
-        badge: 'Checkout com Global Pay',
+        badge: 'Global Pay Checkout',
         accentClass: 'from-indigoBrand to-violetBrand',
-        description: 'Compre em lojas parceiras com cashback automático, avaliações verificadas e pagamento instantâneo pela carteira digital.',
+        description: 'Shop partner stores with automatic cashback, verified reviews, and instant checkout via Global Pay.',
         highlights: [
-          { title: 'Vitrine Unificada', desc: 'Milhares de produtos com filtros rápidos e comparação simples.' },
-          { title: 'Cashback Automático', desc: 'Parte do valor retorna direto para o saldo do Global Pay.' },
-          { title: 'Atendimento Direto', desc: 'Fale com a loja no chat antes ou depois da compra.' }
+          { title: 'Unified Storefront', desc: 'Thousands of items with quick filters and easy comparison.' },
+          { title: 'Automatic Cashback', desc: 'Earn balance straight back into your Global Pay wallet.' },
+          { title: 'Direct Support', desc: 'Message the store in chat before or after ordering.' }
         ],
         sampleItems: [
-          { label: 'Fone Wireless Pro X', meta: 'R$ 289,90 • 8% cashback', tag: 'Oferta', color: 'bg-indigoBrand/15 text-indigoBrand dark:text-indigo-300' },
-          { label: 'Kit Mesa & Organização', meta: 'R$ 154,00 • Entrega rápida', tag: 'Loja Oficial', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
+          { label: 'Wireless Pro X Headphones', meta: 'R$ 289,90 • 8% cashback', tag: 'Deal', color: 'bg-indigoBrand/15 text-indigoBrand dark:text-indigo-300' },
+          { label: 'Desk & Organization Kit', meta: 'R$ 154,00 • Fast delivery', tag: 'Official Store', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
         ]
       },
       {
         id: 'delivery',
         name: 'Delivery',
-        subtitle: 'Alimentação, Mercados & Farmácias',
+        subtitle: 'Food, Groceries & Pharmacy',
         icon: 'utensils',
-        badge: 'Rastreio em Tempo Real',
+        badge: 'Real-Time Tracking',
         accentClass: 'from-coralBrand to-amberBrand',
-        description: 'Peça refeições, compras de mercado e itens de farmácia com acompanhamento do entregador passo a passo.',
+        description: 'Order meals, groceries, and pharmacy essentials with step-by-step courier tracking.',
         highlights: [
-          { title: 'Restaurantes & Mercados', desc: 'Pedidos combinados com tempo estimado realista de preparo.' },
-          { title: 'Rastreio em Tempo Real', desc: 'Acompanhe cada etapa da coleta até a entrega na porta.' },
-          { title: 'Cupons & Fidelidade', desc: 'Vantagens recorrentes para pedidos frequentes.' }
+          { title: 'Restaurants & Markets', desc: 'Combined orders with realistic preparation estimates.' },
+          { title: 'Real-Time Tracking', desc: 'Follow every step from pickup to doorstep delivery.' },
+          { title: 'Coupons & Rewards', desc: 'Recurring perks for frequent orders.' }
         ],
         sampleItems: [
-          { label: 'Bistrô Artesanal', meta: '25–35 min • Frete grátis', tag: 'Restaurante', color: 'bg-coralBrand/15 text-coralBrand dark:text-orange-300' },
-          { label: 'Mercado Express Bairro', meta: '18–25 min • Disponível agora', tag: 'Mercado', color: 'bg-amberBrand/15 text-amber-700 dark:text-amber-300' }
+          { label: 'Artisanal Bistro', meta: '25–35 min • Free delivery', tag: 'Restaurant', color: 'bg-coralBrand/15 text-coralBrand dark:text-orange-300' },
+          { label: 'Neighborhood Express Market', meta: '18–25 min • Open now', tag: 'Grocery', color: 'bg-amberBrand/15 text-amber-700 dark:text-amber-300' }
         ]
       },
       {
         id: 'mobility',
-        name: 'Mobilidade',
-        subtitle: 'Mobilidade Urbana Inteligente',
+        name: 'Mobility',
+        subtitle: 'Smart Urban Mobility',
         icon: 'car',
-        badge: 'Estimativa & Rota',
+        badge: 'Fare & Route Estimate',
         accentClass: 'from-royal to-emeraldBrand',
-        description: 'Solicite deslocamentos por categoria, confira estimativas transparentes e acompanhe a rota do motorista em tempo real.',
+        description: 'Request rides by category, check transparent estimates, and track your driver route in real time.',
         highlights: [
-          { title: 'Categorias Flexíveis', desc: 'Opções econômicas, confortáveis e compartilhadas conforme a rotina.' },
-          { title: 'Estimativa Clara', desc: 'Previsão de tempo de chegada e valor antes de confirmar.' },
-          { title: 'Segurança na Rota', desc: 'Compartilhamento de trajeto e contato rápido no app.' }
+          { title: 'Flexible Tiers', desc: 'Economy, comfort, and shared options for your daily routine.' },
+          { title: 'Clear Estimates', desc: 'Arrival time and fare preview before you confirm.' },
+          { title: 'Trip Safety', desc: 'Route sharing and quick in-app contact.' }
         ],
         sampleItems: [
-          { label: 'Global Confort', meta: 'Chega em 4 min • Estimativa R$ 18,90', tag: 'Disponível', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Global Econômico', meta: 'Chega em 6 min • Estimativa R$ 13,50', tag: 'Rápido', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
+          { label: 'Supernova Comfort', meta: 'Arrives in 4 min • Est. R$ 18,90', tag: 'Available', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Supernova Economy', meta: 'Arrives in 6 min • Est. R$ 13,50', tag: 'Fast', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
         ]
       },
       {
         id: 'services',
-        name: 'Serviços',
-        subtitle: 'Serviços & Oportunidades Verificadas',
+        name: 'Services',
+        subtitle: 'Verified Services & Gigs',
         icon: 'wrench',
-        badge: 'Profissionais Avaliados',
+        badge: 'Rated Professionals',
         accentClass: 'from-amberBrand to-coralBrand',
-        description: 'Encontre e contrate especialistas em tecnologia, design, saúde e manutenção residencial com agendamento simples.',
+        description: 'Find and hire specialists in tech, design, wellness, and home maintenance with simple scheduling.',
         highlights: [
-          { title: 'Perfis Verificados', desc: 'Histórico de atendimentos, portfólio e avaliações reais.' },
-          { title: 'Agendamento Direto', desc: 'Combine prazos, escopo e valores sem burocracia.' },
-          { title: 'Oportunidades Locais', desc: 'Conecte demandas rápidas a profissionais da região.' }
+          { title: 'Verified Profiles', desc: 'Service history, portfolio, and real ratings.' },
+          { title: 'Direct Booking', desc: 'Align timelines, scope, and pricing without friction.' },
+          { title: 'Local Opportunities', desc: 'Connect quick requests with nearby pros.' }
         ],
         sampleItems: [
-          { label: 'Suporte TI & Configuração', meta: 'Avaliação 4.9 ★ • Atendimento hoje', tag: 'Tecnologia', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Design & Identidade Visual', meta: 'Avaliação 5.0 ★ • Orçamento rápido', tag: 'Design', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+          { label: 'IT Support & Setup', meta: '4.9 ★ rating • Available today', tag: 'Tech', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Design & Brand Identity', meta: '5.0 ★ rating • Quick quote', tag: 'Design', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
         ]
       },
       {
         id: 'finance',
         name: 'Global Pay',
-        subtitle: 'Pagamentos & Carteira Digital',
+        subtitle: 'Payments & Digital Wallet',
         icon: 'landmark',
-        badge: 'Pix & Extrato Instantâneo',
+        badge: 'Pix & Instant Statement',
         accentClass: 'from-emeraldBrand to-royal',
-        description: 'Centralize seu saldo, faça transferências via Pix, receba cashback automático e acompanhe seu extrato em tempo real.',
+        description: 'Manage your balance, send Pix transfers, earn automatic cashback, and check your statement in real time.',
         highlights: [
-          { title: 'Pix Instantâneo', desc: 'Envie e receba valores a qualquer hora com confirmação imediata.' },
-          { title: 'Cashback Integrado', desc: 'Acumule saldo extra em compras e serviços do ecossistema.' },
-          { title: 'Extrato Transparente', desc: 'Visualize entradas, saídas e bônus organizados por categoria.' }
+          { title: 'Instant Pix', desc: 'Send and receive funds anytime with immediate confirmation.' },
+          { title: 'Built-In Cashback', desc: 'Accumulate extra balance on purchases and services.' },
+          { title: 'Clear Statement', desc: 'View inflows, outflows, and bonuses by category.' }
         ],
         sampleItems: [
-          { label: 'Cashback Marketplace', meta: '+ R$ 23,19 creditado hoje', tag: 'Entrada', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' },
-          { label: 'Transferência Pix', meta: 'Saldo unificado pronto para uso', tag: 'Global Pay', color: 'bg-royal/15 text-royal dark:text-blue-300' }
+          { label: 'Marketplace Cashback', meta: '+ R$ 23,19 credited today', tag: 'Inflow', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' },
+          { label: 'Pix Transfer', meta: 'Unified balance ready to use', tag: 'Global Pay', color: 'bg-royal/15 text-royal dark:text-blue-300' }
         ]
       }
     ];
@@ -344,7 +345,7 @@
 
           <div class="space-y-2.5">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Destaques em atividade
+              Active highlights
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${mod.sampleItems.map(item => `
@@ -366,7 +367,7 @@
       lucide.createIcons();
     }
 
-    // Interações da carteira Global Pay
+    // Global Pay wallet interactions
     const balanceEl = document.getElementById('walletBalance');
     const feedbackEl = document.getElementById('walletFeedback');
 
@@ -374,19 +375,19 @@
       if (balance >= 50) {
         balance -= 50;
         balanceEl.textContent = formatBRL(balance);
-        feedbackEl.textContent = 'Pix de R$ 50,00 simulado com sucesso!';
+        feedbackEl.textContent = 'Simulated Pix of R$ 50,00 sent!';
       } else {
-        feedbackEl.textContent = 'Saldo insuficiente para simulação de R$ 50,00.';
+        feedbackEl.textContent = 'Insufficient balance for R$ 50,00 simulation.';
       }
     });
 
     document.getElementById('btnCashbackDemo').addEventListener('click', () => {
       balance += 25;
       balanceEl.textContent = formatBRL(balance);
-      feedbackEl.textContent = '+ R$ 25,00 de bônus adicionados ao Global Pay!';
+      feedbackEl.textContent = '+ R$ 25,00 bonus added to Global Pay!';
     });
 
-    // Alternância Claro / Escuro
+    // Light / Dark theme toggle
     const themeToggle = document.getElementById('themeToggle');
     function updateThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
