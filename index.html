@@ -71,4 +71,337 @@
 
     <!-- Hero & Carteira Global Pay -->
     <section class="hero-vibrant rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 relative overflow-hidden">
-      <div
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <p class="text-xs uppercase tracking-widest font-semibold text-white/85">
+            Ecossistema Digital Integrado • @vitoriacibelle0-tech
+          </p>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Olá, Vitoria Melo! Tudo o que você precisa em um só lugar.
+          </h1>
+          <p class="text-sm sm:text-base text-white/90 max-w-2xl">
+            Rede social híbrida, streaming, marketplace, delivery, mobilidade urbana, serviços verificados e carteira digital com cashback instantâneo.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Módulos Integrados</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Cashback Ativo</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Entregas ao Vivo</span>
+          </div>
+        </div>
+
+        <!-- Cartão Global Pay -->
+        <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+              <span class="font-bold text-sm">Global Pay</span>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+              +5% Cashback
+            </span>
+          </div>
+          <div>
+            <p class="text-xs text-white/75">Saldo disponível</p>
+            <p id="walletBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">R$ 2.480,50</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="btnPixDemo" type="button"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Enviar Pix
+            </button>
+            <button id="btnCashbackDemo" type="button"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="gift" class="w-4 h-4 text-amber-300"></i>
+              Resgatar Bônus
+            </button>
+          </div>
+          <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação dos 7 Módulos -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold">Módulos do Ecossistema</h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Toque em um módulo para explorar</span>
+      </div>
+
+      <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+    </section>
+
+    <!-- Painel Interativo do Módulo Selecionado -->
+    <section id="moduleDetail" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <!-- Conteúdo dinâmico via JavaScript -->
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-10">
+    SuperApp Global • Protótipo Web Interativo por Vitoria Melo (@vitoriacibelle0-tech)
+  </footer>
+
+  <script>
+    const modules = [
+      {
+        id: 'social',
+        name: 'Social',
+        subtitle: 'Rede Social Híbrida & Comunidades',
+        icon: 'message-circle',
+        badge: 'Mensagens & Pix no Chat',
+        accentClass: 'from-royal to-indigoBrand',
+        description: 'Converse em chats individuais ou grupos, publique stories com produtos marcados e envie Pix diretamente durante a conversa.',
+        highlights: [
+          { title: 'Chat Inteligente', desc: 'Mensagens rápidas, grupos locais e envio de Pix direto na conversa.' },
+          { title: 'Feed & Stories', desc: 'Postagens com tags de itens do marketplace e interações em tempo real.' },
+          { title: 'Comunidades', desc: 'Espaços temáticos para recomendações, eventos e criadores.' }
+        ],
+        sampleItems: [
+          { label: 'Grupo Criadores RJ', meta: '148 membros online', tag: 'Comunidade', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Story em Destaque', meta: 'Coleção Verão • Tag ativada', tag: 'Social Commerce', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+        ]
+      },
+      {
+        id: 'streaming',
+        name: 'Streaming',
+        subtitle: 'Entretenimento, Áudio & Lives',
+        icon: 'tv',
+        badge: 'Player Integrado',
+        accentClass: 'from-violetBrand to-magentaBrand',
+        description: 'Assista filmes, séries, transmissões ao vivo e ouça podcasts em um player unificado sem sair do aplicativo.',
+        highlights: [
+          { title: 'Lives Interativas', desc: 'Transmissões de criadores com reação ao vivo e ofertas integradas.' },
+          { title: 'Séries & Filmes', desc: 'Catálogo sob demanda com retomada automática entre telas.' },
+          { title: 'Podcasts & Áudio', desc: 'Reprodução contínua em segundo plano enquanto você navega.' }
+        ],
+        sampleItems: [
+          { label: 'Sessão Tech & Futuro', meta: 'Ao vivo • 1,2 mil assistindo', tag: 'Live', color: 'bg-magentaBrand/15 text-magentaBrand dark:text-fuchsia-300' },
+          { label: 'PodCast Global Cast #24', meta: '42 min • Áudio HD', tag: 'Podcast', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+        ]
+      },
+      {
+        id: 'ecommerce',
+        name: 'E-commerce',
+        subtitle: 'Comércio Eletrônico & Marketplace',
+        icon: 'shopping-bag',
+        badge: 'Checkout com Global Pay',
+        accentClass: 'from-indigoBrand to-violetBrand',
+        description: 'Compre em lojas parceiras com cashback automático, avaliações verificadas e pagamento instantâneo pela carteira digital.',
+        highlights: [
+          { title: 'Vitrine Unificada', desc: 'Milhares de produtos com filtros rápidos e comparação simples.' },
+          { title: 'Cashback Automático', desc: 'Parte do valor retorna direto para o saldo do Global Pay.' },
+          { title: 'Atendimento Direto', desc: 'Fale com a loja no chat antes ou depois da compra.' }
+        ],
+        sampleItems: [
+          { label: 'Fone Wireless Pro X', meta: 'R$ 289,90 • 8% cashback', tag: 'Oferta', color: 'bg-indigoBrand/15 text-indigoBrand dark:text-indigo-300' },
+          { label: 'Kit Mesa & Organização', meta: 'R$ 154,00 • Entrega rápida', tag: 'Loja Oficial', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
+        ]
+      },
+      {
+        id: 'delivery',
+        name: 'Delivery',
+        subtitle: 'Alimentação, Mercados & Farmácias',
+        icon: 'utensils',
+        badge: 'Rastreio em Tempo Real',
+        accentClass: 'from-coralBrand to-amberBrand',
+        description: 'Peça refeições, compras de mercado e itens de farmácia com acompanhamento do entregador passo a passo.',
+        highlights: [
+          { title: 'Restaurantes & Mercados', desc: 'Pedidos combinados com tempo estimado realista de preparo.' },
+          { title: 'Rastreio em Tempo Real', desc: 'Acompanhe cada etapa da coleta até a entrega na porta.' },
+          { title: 'Cupons & Fidelidade', desc: 'Vantagens recorrentes para pedidos frequentes.' }
+        ],
+        sampleItems: [
+          { label: 'Bistrô Artesanal', meta: '25–35 min • Frete grátis', tag: 'Restaurante', color: 'bg-coralBrand/15 text-coralBrand dark:text-orange-300' },
+          { label: 'Mercado Express Bairro', meta: '18–25 min • Disponível agora', tag: 'Mercado', color: 'bg-amberBrand/15 text-amber-700 dark:text-amber-300' }
+        ]
+      },
+      {
+        id: 'mobility',
+        name: 'Mobilidade',
+        subtitle: 'Mobilidade Urbana Inteligente',
+        icon: 'car',
+        badge: 'Estimativa & Rota',
+        accentClass: 'from-royal to-emeraldBrand',
+        description: 'Solicite deslocamentos por categoria, confira estimativas transparentes e acompanhe a rota do motorista em tempo real.',
+        highlights: [
+          { title: 'Categorias Flexíveis', desc: 'Opções econômicas, confortáveis e compartilhadas conforme a rotina.' },
+          { title: 'Estimativa Clara', desc: 'Previsão de tempo de chegada e valor antes de confirmar.' },
+          { title: 'Segurança na Rota', desc: 'Compartilhamento de trajeto e contato rápido no app.' }
+        ],
+        sampleItems: [
+          { label: 'Global Confort', meta: 'Chega em 4 min • Estimativa R$ 18,90', tag: 'Disponível', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Global Econômico', meta: 'Chega em 6 min • Estimativa R$ 13,50', tag: 'Rápido', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
+        ]
+      },
+      {
+        id: 'services',
+        name: 'Serviços',
+        subtitle: 'Serviços & Oportunidades Verificadas',
+        icon: 'wrench',
+        badge: 'Profissionais Avaliados',
+        accentClass: 'from-amberBrand to-coralBrand',
+        description: 'Encontre e contrate especialistas em tecnologia, design, saúde e manutenção residencial com agendamento simples.',
+        highlights: [
+          { title: 'Perfis Verificados', desc: 'Histórico de atendimentos, portfólio e avaliações reais.' },
+          { title: 'Agendamento Direto', desc: 'Combine prazos, escopo e valores sem burocracia.' },
+          { title: 'Oportunidades Locais', desc: 'Conecte demandas rápidas a profissionais da região.' }
+        ],
+        sampleItems: [
+          { label: 'Suporte TI & Configuração', meta: 'Avaliação 4.9 ★ • Atendimento hoje', tag: 'Tecnologia', color: 'bg-royal/15 text-royal dark:text-blue-300' },
+          { label: 'Design & Identidade Visual', meta: 'Avaliação 5.0 ★ • Orçamento rápido', tag: 'Design', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
+        ]
+      },
+      {
+        id: 'finance',
+        name: 'Global Pay',
+        subtitle: 'Pagamentos & Carteira Digital',
+        icon: 'landmark',
+        badge: 'Pix & Extrato Instantâneo',
+        accentClass: 'from-emeraldBrand to-royal',
+        description: 'Centralize seu saldo, faça transferências via Pix, receba cashback automático e acompanhe seu extrato em tempo real.',
+        highlights: [
+          { title: 'Pix Instantâneo', desc: 'Envie e receba valores a qualquer hora com confirmação imediata.' },
+          { title: 'Cashback Integrado', desc: 'Acumule saldo extra em compras e serviços do ecossistema.' },
+          { title: 'Extrato Transparente', desc: 'Visualize entradas, saídas e bônus organizados por categoria.' }
+        ],
+        sampleItems: [
+          { label: 'Cashback Marketplace', meta: '+ R$ 23,19 creditado hoje', tag: 'Entrada', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' },
+          { label: 'Transferência Pix', meta: 'Saldo unificado pronto para uso', tag: 'Global Pay', color: 'bg-royal/15 text-royal dark:text-blue-300' }
+        ]
+      }
+    ];
+
+    let activeModuleId = 'social';
+    let balance = 2480.50;
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById('moduleTabs');
+      tabsContainer.innerHTML = modules.map(mod => {
+        const isActive = mod.id === activeModuleId;
+        return `
+          <button type="button" data-mod="${mod.id}"
+            class="mod-tab group text-left p-3.5 rounded-2xl border transition flex flex-col justify-between gap-2 ${
+              isActive
+                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent shadow-md'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigoBrand/50'
+            }">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${mod.accentClass} text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="${mod.icon}" class="w-4 h-4"></i>
+            </div>
+            <span class="font-bold text-xs sm:text-sm leading-snug">${mod.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeModuleId = btn.getAttribute('data-mod');
+          renderTabs();
+          renderModuleDetail();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderModuleDetail() {
+      const mod = modules.find(m => m.id === activeModuleId) || modules[0];
+      const container = document.getElementById('moduleDetail');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${mod.accentClass} text-white flex items-center justify-center shrink-0 shadow">
+                <i data-lucide="${mod.icon}" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-1">
+                  ${mod.badge}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold">${mod.subtitle}</h3>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            ${mod.description}
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${mod.highlights.map(h => `
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <h4 class="font-bold text-sm mb-1">${h.title}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${h.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Destaques em atividade
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${mod.sampleItems.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <div>
+                    <p class="font-semibold text-sm">${item.label}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${item.meta}</p>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ${item.color}">
+                    ${item.tag}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    // Interações da carteira Global Pay
+    const balanceEl = document.getElementById('walletBalance');
+    const feedbackEl = document.getElementById('walletFeedback');
+
+    document.getElementById('btnPixDemo').addEventListener('click', () => {
+      if (balance >= 50) {
+        balance -= 50;
+        balanceEl.textContent = formatBRL(balance);
+        feedbackEl.textContent = 'Pix de R$ 50,00 simulado com sucesso!';
+      } else {
+        feedbackEl.textContent = 'Saldo insuficiente para simulação de R$ 50,00.';
+      }
+    });
+
+    document.getElementById('btnCashbackDemo').addEventListener('click', () => {
+      balance += 25;
+      balanceEl.textContent = formatBRL(balance);
+      feedbackEl.textContent = '+ R$ 25,00 de bônus adicionados ao Global Pay!';
+    });
+
+    // Alternância Claro / Escuro
+    const themeToggle = document.getElementById('themeToggle');
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggle.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      updateThemeIcon();
+    });
+
+    renderTabs();
+    renderModuleDetail();
+    updateThemeIcon();
+  </script>
+</body>
+</html>
