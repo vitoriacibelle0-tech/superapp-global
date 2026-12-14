@@ -1,8 +1,8 @@
 # superapp-global
-🌐 SuperApp Global — Ecossistema Digital Integrado
-Protótipo interativo e visão executiva do SuperApp Global, um superaplicativo multiplataforma projetado para centralizar comunicação, redes sociais, entretenimento, comércio eletrônico, mobilidade urbana, delivery, serviços profissionais e carteira digital em uma única experiência fluida.
+🌐 Supernova — Ecossistema Digital Integrado
+Protótipo interativo e visão executiva do Supernova, um superaplicativo multiplataforma projetado para centralizar comunicação, redes sociais, entretenimento, comércio eletrônico, mobilidade urbana, delivery, serviços profissionais e carteira digital em uma única experiência fluida.
 ✨ Visão Geral do Produto
-O SuperApp Global conecta diferentes perfis de usuários dentro de um mesmo ambiente integrado:
+O Supernova conecta diferentes perfis de usuários dentro de um mesmo ambiente integrado:
 ￼ Usuários Comuns: Acesso unificado a mensagens, feed social, streaming, compras, corridas, delivery, serviços e pagamentos.
 ￼ Criadores de Conteúdo: Publicação de vídeos, lives, monetização e integração direta com produtos (social commerce).
 ￼ Comerciantes e Lojistas: Vitrine no marketplace, atendimento direto via chat e recebimentos instantâneos.
