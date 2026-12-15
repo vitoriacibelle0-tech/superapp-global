@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Supernova — Vitoria Melo</title>
+  <title>Supernova</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -39,111 +39,178 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-  <!-- Top bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl hero-vibrant flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
-            Supernova
-          </span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300">
-            Visual MVP
-          </span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse"></span>
-          <span>Vitoria Melo</span>
-        </div>
-
-        <button id="themeToggle" type="button" aria-label="Toggle theme"
-          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-
-    <!-- Hero & Global Pay Wallet -->
-    <section class="hero-vibrant rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 relative overflow-hidden">
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 space-y-3">
-          <p class="text-xs uppercase tracking-widest font-semibold text-white/85">
-            Supernova Digital Ecosystem • @vitoriacibelle0-tech
-          </p>
-          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-            Welcome to Supernova, Vitoria Melo! Everything you need in one place.
-          </h1>
-          <p class="text-sm sm:text-base text-white/90 max-w-2xl">
-            Hybrid social network, streaming, marketplace, delivery, urban mobility, verified services, and digital wallet with instant cashback.
-          </p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Integrated Modules</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Instant Cashback</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Live Tracking</span>
-          </div>
-        </div>
-
-        <!-- Global Pay Card -->
-        <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
-              <span class="font-bold text-sm">Global Pay</span>
-            </div>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
-              +5% Cashback
-            </span>
+  <!-- Login Screen -->
+  <section id="loginScreen" class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl hero-vibrant flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
           </div>
           <div>
-            <p class="text-xs text-white/75">Available balance</p>
-            <p id="walletBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">R$ 2.480,50</p>
+            <span class="font-extrabold tracking-tight text-xl bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
+              Supernova
+            </span>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ecosystem Access</p>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button id="btnPixDemo" type="button"
-              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              Send Pix
-            </button>
-            <button id="btnCashbackDemo" type="button"
-              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
-              <i data-lucide="gift" class="w-4 h-4 text-amber-300"></i>
-              Claim Bonus
-            </button>
+        </div>
+
+        <button id="loginThemeToggle" type="button" aria-label="Toggle theme"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <h1 class="text-2xl font-extrabold">Sign in to Supernova</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Enter your name and email to access the app preview.
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Your Name
+          </label>
+          <input id="loginName" type="text" required placeholder="e.g. Alex Silva"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand" />
+        </div>
+
+        <div>
+          <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Email
+          </label>
+          <input id="loginEmail" type="email" required placeholder="you@example.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand" />
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-4 rounded-xl hero-vibrant text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          Enter Supernova
+        </button>
+      </form>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">
+        Test access mode: session details stay on this device for testing.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <div id="appShell" class="hidden">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl hero-vibrant flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
           </div>
-          <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
+          <div>
+            <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
+              Supernova
+            </span>
+            <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300">
+              Visual MVP
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold max-w-[160px] sm:max-w-none truncate">
+            <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse shrink-0"></span>
+            <span id="activeUserName" class="truncate">Guest</span>
+          </div>
+
+          <button id="logoutBtn" type="button" title="Sign out"
+            class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
+            Exit
+          </button>
+
+          <button id="themeToggle" type="button" aria-label="Toggle theme"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+            <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- 7 Modules Navigation -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg sm:text-xl font-bold">Supernova Modules</h2>
-        <span class="text-xs text-slate-500 dark:text-slate-400">Tap a module to explore</span>
-      </div>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
-      <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
-    </section>
+      <!-- Hero & Global Pay Wallet -->
+      <section class="hero-vibrant rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 relative overflow-hidden">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <p class="text-xs uppercase tracking-widest font-semibold text-white/85">
+              Supernova Digital Ecosystem
+            </p>
+            <h1 id="heroWelcome" class="text-2xl sm:text-4xl font-extrabold leading-tight">
+              Welcome to Supernova! Everything you need in one place.
+            </h1>
+            <p class="text-sm sm:text-base text-white/90 max-w-2xl">
+              Hybrid social network, streaming, marketplace, delivery, urban mobility, verified services, and digital wallet with instant cashback.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Integrated Modules</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Instant Cashback</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Live Tracking</span>
+            </div>
+          </div>
 
-    <!-- Selected Module Interactive Panel -->
-    <section id="moduleDetail" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <!-- Dynamic content via JavaScript -->
-    </section>
+          <!-- Global Pay Card -->
+          <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+                <span class="font-bold text-sm">Global Pay</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                +5% Cashback
+              </span>
+            </div>
+            <div>
+              <p class="text-xs text-white/75">Available balance</p>
+              <p id="walletBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">R$ 2.480,50</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button id="btnPixDemo" type="button"
+                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Send Pix
+              </button>
+              <button id="btnCashbackDemo" type="button"
+                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
+                <i data-lucide="gift" class="w-4 h-4 text-amber-300"></i>
+                Claim Bonus
+              </button>
+            </div>
+            <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
+          </div>
+        </div>
+      </section>
 
-  </main>
+      <!-- 7 Modules Navigation -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-bold">Supernova Modules</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Tap a module to explore</span>
+        </div>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-10">
-    Supernova • Interactive Web Prototype by Vitoria Melo (@vitoriacibelle0-tech)
-  </footer>
+        <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+      </section>
+
+      <!-- Selected Module Interactive Panel -->
+      <section id="moduleDetail" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+        <!-- Dynamic content via JavaScript -->
+      </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-10">
+      Supernova • Interactive Web Ecosystem
+    </footer>
+  </div>
 
   <script>
     const modules = [
@@ -282,6 +349,40 @@
       return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
+    function applySessionUI(user) {
+      const loginScreen = document.getElementById('loginScreen');
+      const appShell = document.getElementById('appShell');
+      const activeUserName = document.getElementById('activeUserName');
+      const heroWelcome = document.getElementById('heroWelcome');
+
+      if (user && user.name) {
+        activeUserName.textContent = user.name;
+        heroWelcome.textContent = `Welcome to Supernova, ${user.name}! Everything you need in one place.`;
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+      } else {
+        loginScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!name || !email) return;
+
+      const sessionData = { name, email };
+      localStorage.setItem('supernova_test_user', JSON.stringify(sessionData));
+      applySessionUI(sessionData);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('supernova_test_user');
+      applySessionUI(null);
+    });
+
     function renderTabs() {
       const tabsContainer = document.getElementById('moduleTabs');
       tabsContainer.innerHTML = modules.map(mod => {
@@ -369,7 +470,6 @@
       lucide.createIcons();
     }
 
-    // Global Pay wallet interactions
     const balanceEl = document.getElementById('walletBalance');
     const feedbackEl = document.getElementById('walletFeedback');
 
@@ -389,22 +489,35 @@
       feedbackEl.textContent = '+ R$ 25,00 bonus added to Global Pay!';
     });
 
-    // Light / Dark theme toggle
     const themeToggle = document.getElementById('themeToggle');
+    const loginThemeToggle = document.getElementById('loginThemeToggle');
     function updateThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
-      themeToggle.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      const iconMarkup = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      if (themeToggle) themeToggle.innerHTML = iconMarkup;
+      if (loginThemeToggle) loginThemeToggle.innerHTML = iconMarkup;
       lucide.createIcons();
     }
 
-    themeToggle.addEventListener('click', () => {
+    function toggleTheme() {
       document.documentElement.classList.toggle('dark');
       updateThemeIcon();
-    });
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+    loginThemeToggle.addEventListener('click', toggleTheme);
+
+    let savedUser = null;
+    try {
+      savedUser = JSON.parse(localStorage.getItem('supernova_test_user'));
+    } catch (_) {
+      savedUser = null;
+    }
 
     renderTabs();
     renderModuleDetail();
     updateThemeIcon();
+    applySessionUI(savedUser);
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
