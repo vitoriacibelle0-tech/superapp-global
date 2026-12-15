@@ -129,7 +129,19 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+          <!-- Seletor de Perfil / Papel na Conta -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/70">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-indigoBrand dark:text-indigo-300 shrink-0"></i>
+            <select id="roleSelector" aria-label="Perfil da conta"
+              class="bg-transparent text-xs font-bold text-indigo-950 dark:text-indigo-100 focus:outline-none cursor-pointer">
+              <option value="usuario_comum">Usuário Comum</option>
+              <option value="criador">Criador de Conteúdo</option>
+              <option value="comerciante">Comerciante / Lojista</option>
+              <option value="motorista_entregador">Motorista / Entregador</option>
+            </select>
+          </div>
+
           <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold max-w-[155px] sm:max-w-none truncate">
             <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse shrink-0"></span>
             <span id="activeUserName" class="truncate">Usuário</span>
@@ -164,6 +176,9 @@
               Poste e converse no Social, assista no Streaming, compre na Loja com carrinho, peça Delivery, chame Mobilidade, agende Serviços e gerencie seu dinheiro no Global Pay.
             </p>
             <div class="flex flex-wrap gap-2 pt-1 text-xs">
+              <span id="activeRoleBadge" class="px-3 py-1 rounded-full font-bold bg-white text-indigo-950 shadow-sm">
+                Perfil: Usuário Comum
+              </span>
               <span id="userPixKeyBadge" class="px-3 py-1 rounded-full font-semibold bg-white/15 backdrop-blur-sm">
                 Chave Pix: --
               </span>
@@ -208,6 +223,39 @@
             <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
           </div>
         </div>
+      </section>
+
+      <!-- Barra de Troca Rápida de Perfil + Painel do Perfil Selecionado -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigoBrand dark:text-indigo-300">
+              Modo de Atuação da Conta
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold">Trocar Perfil / Função</h2>
+          </div>
+
+          <div id="rolePills" class="flex flex-wrap gap-2">
+            <button type="button" data-role="usuario_comum"
+              class="role-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              Usuário Comum
+            </button>
+            <button type="button" data-role="criador"
+              class="role-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              Criador de Conteúdo
+            </button>
+            <button type="button" data-role="comerciante"
+              class="role-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              Comerciante / Lojista
+            </button>
+            <button type="button" data-role="motorista_entregador"
+              class="role-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              Motorista / Entregador
+            </button>
+          </div>
+        </div>
+
+        <div id="roleWorkspace"></div>
       </section>
 
       <!-- Navegação dos 7 Módulos -->
@@ -289,8 +337,15 @@
       }).catch(() => {});
     }
 
-    const USERS_KEY = 'supernova_full_users_v2';
-    const SESSION_KEY = 'supernova_full_session_v2';
+    const USERS_KEY = 'supernova_full_users_v3';
+    const SESSION_KEY = 'supernova_full_session_v3';
+
+    const ROLE_LABELS = {
+      usuario_comum: 'Usuário Comum',
+      criador: 'Criador de Conteúdo',
+      comerciante: 'Comerciante / Lojista',
+      motorista_entregador: 'Motorista / Entregador'
+    };
 
     const STORE_PRODUCTS = [
       { id: 'p1', name: 'Fone Wireless Pro X', price: 289.90, cashback: 23.19, category: 'Áudio' },
@@ -313,6 +368,7 @@
     ];
 
     const DEFAULT_STATE = {
+      role: 'usuario_comum',
       balance: 2480.50,
       statement: [
         { id: 1, title: 'Cashback Marketplace', meta: 'Hoje • +5% recompensa', amount: '+ R$ 23,19', positive: true },
@@ -337,7 +393,19 @@
       cart: [],
       orders: [],
       rides: [],
-      bookings: []
+      bookings: [],
+      creatorContents: [
+        { title: 'Bastidores & Rotina Criativa', format: 'Live / Transmissão', earnings: 45.00 }
+      ],
+      merchantProducts: [
+        { name: 'Produto Artesanal Destaque', price: 65.00, stock: 12 }
+      ],
+      driverAvailableJobs: [
+        { id: 'job1', type: 'Entrega Delivery', route: 'Nilópolis Centro → Olinda', payout: 14.50, status: 'Disponível' },
+        { id: 'job2', type: 'Corrida Mobilidade', route: 'Nilópolis → Mesquita', payout: 19.00, status: 'Disponível' },
+        { id: 'job3', type: 'Entrega Encomenda Express', route: 'Bistrô Central → Centro', payout: 12.00, status: 'Disponível' }
+      ],
+      driverOnline: true
     };
 
     const modules = [
@@ -378,7 +446,7 @@
     }
 
     function stateStorageKey(email) {
-      return `supernova_full_state_v2_${email.toLowerCase()}`;
+      return `supernova_full_state_v3_${email.toLowerCase()}`;
     }
 
     function loadUserState(email) {
@@ -406,6 +474,223 @@
         positive
       });
       userState.statement = userState.statement.slice(0, 15);
+    }
+
+    function setRole(newRole) {
+      if (!ROLE_LABELS[newRole]) return;
+      userState.role = newRole;
+      persistUserState();
+      renderRoleUI();
+    }
+
+    function renderRoleUI() {
+      const role = userState.role || 'usuario_comum';
+      const label = ROLE_LABELS[role] || 'Usuário Comum';
+
+      const selector = document.getElementById('roleSelector');
+      if (selector) selector.value = role;
+
+      const badge = document.getElementById('activeRoleBadge');
+      if (badge) badge.textContent = `Perfil: ${label}`;
+
+      document.querySelectorAll('.role-pill').forEach(pill => {
+        const pRole = pill.getAttribute('data-role');
+        const active = pRole === role;
+        pill.className = `role-pill px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+          active
+            ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent shadow-sm'
+            : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigoBrand/50'
+        }`;
+      });
+
+      const workspace = document.getElementById('roleWorkspace');
+      if (!workspace) return;
+
+      if (role === 'usuario_comum') {
+        workspace.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="space-y-1">
+              <h3 class="font-bold text-sm">Perfil Usuário Comum</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                Navegue no feed social, assista transmissões, compre no marketplace, peça delivery, chame corridas e use o Global Pay.
+              </p>
+            </div>
+            <button id="goToStoreBtn" type="button"
+              class="px-4 py-2 rounded-xl hero-vibrant text-white text-xs font-bold shrink-0">
+              Ir para Loja & Delivery
+            </button>
+          </div>
+        `;
+        document.getElementById('goToStoreBtn')?.addEventListener('click', () => {
+          activeModuleId = 'ecommerce';
+          renderTabs();
+          renderModuleDetail();
+        });
+      }
+
+      if (role === 'criador') {
+        workspace.innerHTML = `
+          <div class="space-y-4">
+            <form id="creatorContentForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="creatorTitle" type="text" required placeholder="Título do vídeo, live ou post..."
+                class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <select id="creatorFormat" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                <option value="Live / Transmissão">Live / Transmissão</option>
+                <option value="Post & Comunidade">Post & Comunidade</option>
+                <option value="Episódio / Áudio">Episódio / Áudio</option>
+              </select>
+              <button type="submit" class="py-2 px-4 rounded-xl bg-violetBrand hover:opacity-95 text-white text-xs font-bold">
+                Publicar Conteúdo (+R$ 15 apoio)
+              </button>
+            </form>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${(userState.creatorContents || []).map(item => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <div>
+                    <p class="font-bold text-sm">${item.title}</p>
+                    <p class="text-slate-500 dark:text-slate-400">${item.format}</p>
+                  </div>
+                  <span class="font-extrabold text-emerald-600 dark:text-emerald-400">+${formatBRL(item.earnings)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('creatorContentForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('creatorTitle').value.trim();
+          const format = document.getElementById('creatorFormat').value;
+          if (!title) return;
+          const reward = 15.00;
+          userState.creatorContents.unshift({ title, format, earnings: reward });
+          userState.posts.unshift({
+            id: Date.now(),
+            author: `${currentUser?.name || 'Criador'} (Criador)`,
+            text: `Novo conteúdo (${format}): ${title}`,
+            tag: 'Criador',
+            likes: 1,
+            comments: []
+          });
+          userState.balance = Number((userState.balance + reward).toFixed(2));
+          addStatement(`Receita Criador: ${title}`, format, reward, true);
+          syncWalletUI();
+          document.getElementById('walletFeedback').textContent = `Conteúdo publicado! +${formatBRL(reward)} creditados no Global Pay.`;
+          renderRoleUI();
+          if (activeModuleId === 'social') renderModuleDetail();
+        });
+      }
+
+      if (role === 'comerciante') {
+        workspace.innerHTML = `
+          <div class="space-y-4">
+            <form id="merchantProductForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="merchantProdName" type="text" required placeholder="Nome do produto ou item..."
+                class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <input id="merchantProdPrice" type="number" step="0.01" min="1" required value="79.90" placeholder="Preço (R$)"
+                class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <button type="submit" class="py-2 px-4 rounded-xl bg-indigoBrand hover:opacity-95 text-white text-xs font-bold">
+                Cadastrar Item
+              </button>
+            </form>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${(userState.merchantProducts || []).map((item, idx) => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <p class="font-bold text-sm">${item.name}</p>
+                    <p class="text-slate-500 dark:text-slate-400">Preço: ${formatBRL(item.price)} • Estoque: ${item.stock}</p>
+                  </div>
+                  <button data-sell-idx="${idx}" type="button"
+                    class="sell-item-btn px-3 py-1.5 rounded-xl bg-emeraldBrand text-white font-bold shrink-0">
+                    Registrar Venda
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('merchantProductForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('merchantProdName').value.trim();
+          const price = parseFloat(document.getElementById('merchantProdPrice').value);
+          if (!name || isNaN(price) || price <= 0) return;
+          userState.merchantProducts.unshift({ name, price, stock: 10 });
+          persistUserState();
+          renderRoleUI();
+        });
+
+        document.querySelectorAll('.sell-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-sell-idx'));
+            const item = userState.merchantProducts[idx];
+            if (!item) return;
+            if (item.stock > 0) item.stock -= 1;
+            userState.balance = Number((userState.balance + item.price).toFixed(2));
+            addStatement(`Venda Lojista: ${item.name}`, 'Recebimento na loja', item.price, true);
+            syncWalletUI();
+            document.getElementById('walletFeedback').textContent = `Venda de "${item.name}" (+${formatBRL(item.price)}) adicionada ao saldo!`;
+            renderRoleUI();
+          });
+        });
+      }
+
+      if (role === 'motorista_entregador') {
+        workspace.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${userState.driverOnline ? 'bg-emeraldBrand' : 'bg-slate-400'}"></span>
+                <span class="font-bold text-sm">${userState.driverOnline ? 'Disponível para Corridas e Entregas' : 'Offline'}</span>
+              </div>
+              <button id="toggleDriverStatusBtn" type="button"
+                class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold">
+                ${userState.driverOnline ? 'Ficar Offline' : 'Ficar Online'}
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              ${(userState.driverAvailableJobs || []).map((job, idx) => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase text-coralBrand">${job.type}</span>
+                    <p class="font-bold text-sm">${job.route}</p>
+                    <p class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">Ganho: ${formatBRL(job.payout)}</p>
+                  </div>
+                  ${job.status !== 'Concluída' ? `
+                    <button data-complete-job="${idx}" type="button"
+                      class="complete-job-btn px-3.5 py-2 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-bold shrink-0">
+                      Concluir & Receber
+                    </button>
+                  ` : `<span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300 font-bold">Concluída</span>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('toggleDriverStatusBtn')?.addEventListener('click', () => {
+          userState.driverOnline = !userState.driverOnline;
+          persistUserState();
+          renderRoleUI();
+        });
+
+        document.querySelectorAll('.complete-job-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-complete-job'));
+            const job = userState.driverAvailableJobs[idx];
+            if (!job || job.status === 'Concluída') return;
+            job.status = 'Concluída';
+            userState.balance = Number((userState.balance + job.payout).toFixed(2));
+            addStatement(`${job.type}: ${job.route}`, 'Repasse Motorista / Entregador', job.payout, true);
+            syncWalletUI();
+            document.getElementById('walletFeedback').textContent = `+${formatBRL(job.payout)} recebidos pela conclusão de ${job.type.toLowerCase()}!`;
+            renderRoleUI();
+          });
+        });
+      }
+
+      safeIcons();
     }
 
     function setAuthMode(mode) {
@@ -500,6 +785,7 @@
         authScreen.classList.add('hidden');
         appShell.classList.remove('hidden');
         syncWalletUI();
+        renderRoleUI();
         renderTabs();
         renderModuleDetail();
       } else {
@@ -514,6 +800,15 @@
       document.getElementById('walletBalance').textContent = formatBRL(userState.balance);
       persistUserState();
     }
+
+    document.getElementById('roleSelector')?.addEventListener('change', (e) => {
+      setRole(e.target.value);
+    });
+    document.querySelectorAll('.role-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        setRole(pill.getAttribute('data-role'));
+      });
+    });
 
     // Modal Pix
     const pixModal = document.getElementById('pixModal');
@@ -538,7 +833,6 @@
       userState.balance = Number((userState.balance - amount).toFixed(2));
       addStatement(`Pix enviado para ${recipient}`, 'Transferência instantânea', amount, false);
 
-      // Se o destinatário for outra conta cadastrada no mesmo aparelho, credita lá também
       const users = getUsers();
       const targetUser = users.find(u => u.email.toLowerCase() === recipient.toLowerCase() && u.email.toLowerCase() !== currentUser.email.toLowerCase());
       if (targetUser) {
