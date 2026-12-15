@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Supernova</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -39,8 +37,8 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-  <!-- Login Screen -->
-  <section id="loginScreen" class="min-h-screen flex items-center justify-center px-4 py-10">
+  <!-- Tela de Autenticação -->
+  <section id="authScreen" class="min-h-screen flex items-center justify-center px-4 py-10">
     <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -51,56 +49,73 @@
             <span class="font-extrabold tracking-tight text-xl bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
               Supernova
             </span>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Ecosystem Access</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ecossistema Completo</p>
           </div>
         </div>
 
-        <button id="loginThemeToggle" type="button" aria-label="Toggle theme"
+        <button id="authThemeToggle" type="button" aria-label="Alternar tema"
           class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="space-y-1.5">
-        <h1 class="text-2xl font-extrabold">Sign in to Supernova</h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400">
-          Enter your name and email to access the app preview.
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+        <button id="tabSignIn" type="button"
+          class="py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
+          Entrar
+        </button>
+        <button id="tabSignUp" type="button"
+          class="py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          Criar Conta
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <h1 id="authTitle" class="text-2xl font-extrabold">Entrar no Supernova</h1>
+        <p id="authSubtitle" class="text-sm text-slate-600 dark:text-slate-400">
+          Use seu e-mail e senha para acessar sua conta.
         </p>
       </div>
 
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label for="loginName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-            Your Name
+      <form id="authForm" class="space-y-4">
+        <div id="nameFieldGroup" class="hidden">
+          <label for="authName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Nome Completo
           </label>
-          <input id="loginName" type="text" required placeholder="e.g. Alex Silva"
+          <input id="authName" type="text" placeholder="Ex.: Vitoria Melo"
             class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand" />
         </div>
 
         <div>
-          <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-            Email
+          <label for="authEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            E-mail
           </label>
-          <input id="loginEmail" type="email" required placeholder="you@example.com"
+          <input id="authEmail" type="email" required placeholder="voce@exemplo.com"
             class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand" />
         </div>
 
-        <button type="submit"
+        <div>
+          <label for="authPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Senha
+          </label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="Mínimo de 6 caracteres"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand" />
+        </div>
+
+        <p id="authError" class="text-xs font-semibold text-rose-600 dark:text-rose-400 min-h-[1rem]"></p>
+
+        <button id="authSubmitBtn" type="submit"
           class="w-full py-3 px-4 rounded-xl hero-vibrant text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:opacity-95 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          Enter Supernova
+          <span id="authSubmitLabel">Entrar</span>
         </button>
       </form>
-
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">
-        Test access mode: session details stay on this device for testing.
-      </p>
     </div>
   </section>
 
-  <!-- Main App -->
+  <!-- Aplicativo Principal -->
   <div id="appShell" class="hidden">
-    <!-- Top bar -->
+    <!-- Barra Superior -->
     <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -111,26 +126,23 @@
             <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-royal via-violetBrand to-magentaBrand bg-clip-text text-transparent">
               Supernova
             </span>
-            <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300">
-              Visual MVP
-            </span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold max-w-[160px] sm:max-w-none truncate">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold max-w-[155px] sm:max-w-none truncate">
             <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse shrink-0"></span>
-            <span id="activeUserName" class="truncate">Guest</span>
+            <span id="activeUserName" class="truncate">Usuário</span>
           </div>
 
-          <button id="logoutBtn" type="button" title="Sign out"
+          <button id="logoutBtn" type="button"
             class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
-            Exit
+            Sair
           </button>
 
-          <button id="themeToggle" type="button" aria-label="Toggle theme"
+          <button id="themeToggle" type="button" aria-label="Alternar tema"
             class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
-            <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+            <i data-lucide="moon" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -138,27 +150,30 @@
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
-      <!-- Hero & Global Pay Wallet -->
+      <!-- Boas-vindas e Carteira Global Pay -->
       <section class="hero-vibrant rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20 relative overflow-hidden">
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-3">
             <p class="text-xs uppercase tracking-widest font-semibold text-white/85">
-              Supernova Digital Ecosystem
+              Ecossistema Digital Supernova
             </p>
             <h1 id="heroWelcome" class="text-2xl sm:text-4xl font-extrabold leading-tight">
-              Welcome to Supernova! Everything you need in one place.
+              Olá! Tudo o que você precisa em um só lugar.
             </h1>
             <p class="text-sm sm:text-base text-white/90 max-w-2xl">
-              Hybrid social network, streaming, marketplace, delivery, urban mobility, verified services, and digital wallet with instant cashback.
+              Poste e converse no Social, assista no Streaming, compre na Loja com carrinho, peça Delivery, chame Mobilidade, agende Serviços e gerencie seu dinheiro no Global Pay.
             </p>
-            <div class="flex flex-wrap gap-2 pt-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">7 Integrated Modules</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldBrand/90 text-white">Pix & Instant Cashback</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-coralBrand/90 text-white">Live Tracking</span>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs">
+              <span id="userPixKeyBadge" class="px-3 py-1 rounded-full font-semibold bg-white/15 backdrop-blur-sm">
+                Chave Pix: --
+              </span>
+              <span class="px-3 py-1 rounded-full font-semibold bg-emeraldBrand/90 text-white">
+                Cashback Ativo
+              </span>
             </div>
           </div>
 
-          <!-- Global Pay Card -->
+          <!-- Cartão Global Pay -->
           <div class="lg:col-span-5 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -170,19 +185,24 @@
               </span>
             </div>
             <div>
-              <p class="text-xs text-white/75">Available balance</p>
+              <p class="text-xs text-white/75">Saldo disponível</p>
               <p id="walletBalance" class="text-2xl sm:text-3xl font-extrabold tracking-tight">R$ 2.480,50</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button id="btnPixDemo" type="button"
-                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                Send Pix
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button id="btnOpenPixModal" type="button"
+                class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                Enviar Pix
+              </button>
+              <button id="btnOpenDepositModal" type="button"
+                class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-sky-300"></i>
+                Depositar
               </button>
               <button id="btnCashbackDemo" type="button"
-                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
-                <i data-lucide="gift" class="w-4 h-4 text-amber-300"></i>
-                Claim Bonus
+                class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+                <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-300"></i>
+                Bônus
               </button>
             </div>
             <p id="walletFeedback" class="text-xs text-emerald-200 min-h-[1rem]"></p>
@@ -190,203 +210,395 @@
         </div>
       </section>
 
-      <!-- 7 Modules Navigation -->
+      <!-- Navegação dos 7 Módulos -->
       <section class="space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-lg sm:text-xl font-bold">Supernova Modules</h2>
-          <span class="text-xs text-slate-500 dark:text-slate-400">Tap a module to explore</span>
+          <h2 class="text-lg sm:text-xl font-bold">Módulos Supernova</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Selecione um módulo abaixo</span>
         </div>
 
         <div id="moduleTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
       </section>
 
-      <!-- Selected Module Interactive Panel -->
+      <!-- Painel Interativo do Módulo Selecionado -->
       <section id="moduleDetail" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-        <!-- Dynamic content via JavaScript -->
       </section>
 
     </main>
 
     <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/70 mt-10">
-      Supernova • Interactive Web Ecosystem
+      Supernova • Ecossistema Web Completo
     </footer>
   </div>
 
+  <!-- Modal Enviar Pix -->
+  <div id="pixModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Enviar Pix pelo Global Pay</h3>
+        <button id="closePixModal" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="pixForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Chave Pix ou E-mail</label>
+          <input id="pixRecipient" type="text" required placeholder="Ex.: matheus@exemplo.com"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Valor (R$)</label>
+          <input id="pixAmount" type="number" step="0.01" min="1" required value="50.00"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-bold text-sm transition">
+          Confirmar Pix
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Depositar -->
+  <div id="depositModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Depositar no Global Pay</h3>
+        <button id="closeDepositModal" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="depositForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Valor do Depósito (R$)</label>
+          <input id="depositAmount" type="number" step="0.01" min="5" required value="200.00"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl hero-vibrant text-white font-bold text-sm transition">
+          Adicionar Saldo
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const modules = [
-      {
-        id: 'social',
-        name: 'Social',
-        subtitle: 'Hybrid Social Network & Communities',
-        icon: 'message-circle',
-        badge: 'Chat & In-Thread Pix',
-        accentClass: 'from-royal to-indigoBrand',
-        description: 'Chat in direct messages or groups, post stories with tagged items, and send Pix right inside conversations.',
-        highlights: [
-          { title: 'Smart Chat', desc: 'Fast messaging, local groups, and Pix transfers inside the chat.' },
-          { title: 'Feed & Stories', desc: 'Posts with marketplace product tags and real-time interactions.' },
-          { title: 'Communities', desc: 'Themed spaces for recommendations, events, and creators.' }
-        ],
-        sampleItems: [
-          { label: 'RJ Creators Hub', meta: '148 members online', tag: 'Community', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Featured Story', meta: 'Summer Drop • Tag active', tag: 'Social Commerce', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
-        ]
-      },
-      {
-        id: 'streaming',
-        name: 'Streaming',
-        subtitle: 'Entertainment, Audio & Live Streams',
-        icon: 'tv',
-        badge: 'Unified Player',
-        accentClass: 'from-violetBrand to-magentaBrand',
-        description: 'Watch movies, series, live broadcasts, and listen to podcasts in one player without leaving Supernova.',
-        highlights: [
-          { title: 'Interactive Lives', desc: 'Creator broadcasts with live reactions and integrated offers.' },
-          { title: 'Series & Movies', desc: 'On-demand catalog with automatic resume across screens.' },
-          { title: 'Podcasts & Audio', desc: 'Continuous background playback while you browse.' }
-        ],
-        sampleItems: [
-          { label: 'Tech & Future Session', meta: 'Live • 1.2k watching', tag: 'Live', color: 'bg-magentaBrand/15 text-magentaBrand dark:text-fuchsia-300' },
-          { label: 'Supernova Cast #24', meta: '42 min • HD Audio', tag: 'Podcast', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
-        ]
-      },
-      {
-        id: 'ecommerce',
-        name: 'E-commerce',
-        subtitle: 'E-commerce & Marketplace',
-        icon: 'shopping-bag',
-        badge: 'Global Pay Checkout',
-        accentClass: 'from-indigoBrand to-violetBrand',
-        description: 'Shop partner stores with automatic cashback, verified reviews, and instant checkout via Global Pay.',
-        highlights: [
-          { title: 'Unified Storefront', desc: 'Thousands of items with quick filters and easy comparison.' },
-          { title: 'Automatic Cashback', desc: 'Earn balance straight back into your Global Pay wallet.' },
-          { title: 'Direct Support', desc: 'Message the store in chat before or after ordering.' }
-        ],
-        sampleItems: [
-          { label: 'Wireless Pro X Headphones', meta: 'R$ 289,90 • 8% cashback', tag: 'Deal', color: 'bg-indigoBrand/15 text-indigoBrand dark:text-indigo-300' },
-          { label: 'Desk & Organization Kit', meta: 'R$ 154,00 • Fast delivery', tag: 'Official Store', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
-        ]
-      },
-      {
-        id: 'delivery',
-        name: 'Delivery',
-        subtitle: 'Food, Groceries & Pharmacy',
-        icon: 'utensils',
-        badge: 'Real-Time Tracking',
-        accentClass: 'from-coralBrand to-amberBrand',
-        description: 'Order meals, groceries, and pharmacy essentials with step-by-step courier tracking.',
-        highlights: [
-          { title: 'Restaurants & Markets', desc: 'Combined orders with realistic preparation estimates.' },
-          { title: 'Real-Time Tracking', desc: 'Follow every step from pickup to doorstep delivery.' },
-          { title: 'Coupons & Rewards', desc: 'Recurring perks for frequent orders.' }
-        ],
-        sampleItems: [
-          { label: 'Artisanal Bistro', meta: '25–35 min • Free delivery', tag: 'Restaurant', color: 'bg-coralBrand/15 text-coralBrand dark:text-orange-300' },
-          { label: 'Neighborhood Express Market', meta: '18–25 min • Open now', tag: 'Grocery', color: 'bg-amberBrand/15 text-amber-700 dark:text-amber-300' }
-        ]
-      },
-      {
-        id: 'mobility',
-        name: 'Mobility',
-        subtitle: 'Smart Urban Mobility',
-        icon: 'car',
-        badge: 'Fare & Route Estimate',
-        accentClass: 'from-royal to-emeraldBrand',
-        description: 'Request rides by category, check transparent estimates, and track your driver route in real time.',
-        highlights: [
-          { title: 'Flexible Tiers', desc: 'Economy, comfort, and shared options for your daily routine.' },
-          { title: 'Clear Estimates', desc: 'Arrival time and fare preview before you confirm.' },
-          { title: 'Trip Safety', desc: 'Route sharing and quick in-app contact.' }
-        ],
-        sampleItems: [
-          { label: 'Supernova Comfort', meta: 'Arrives in 4 min • Est. R$ 18,90', tag: 'Available', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Supernova Economy', meta: 'Arrives in 6 min • Est. R$ 13,50', tag: 'Fast', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' }
-        ]
-      },
-      {
-        id: 'services',
-        name: 'Services',
-        subtitle: 'Verified Services & Gigs',
-        icon: 'wrench',
-        badge: 'Rated Professionals',
-        accentClass: 'from-amberBrand to-coralBrand',
-        description: 'Find and hire specialists in tech, design, wellness, and home maintenance with simple scheduling.',
-        highlights: [
-          { title: 'Verified Profiles', desc: 'Service history, portfolio, and real ratings.' },
-          { title: 'Direct Booking', desc: 'Align timelines, scope, and pricing without friction.' },
-          { title: 'Local Opportunities', desc: 'Connect quick requests with nearby pros.' }
-        ],
-        sampleItems: [
-          { label: 'IT Support & Setup', meta: '4.9 ★ rating • Available today', tag: 'Tech', color: 'bg-royal/15 text-royal dark:text-blue-300' },
-          { label: 'Design & Brand Identity', meta: '5.0 ★ rating • Quick quote', tag: 'Design', color: 'bg-violetBrand/15 text-violetBrand dark:text-purple-300' }
-        ]
-      },
-      {
-        id: 'finance',
-        name: 'Global Pay',
-        subtitle: 'Payments & Digital Wallet',
-        icon: 'landmark',
-        badge: 'Pix & Instant Statement',
-        accentClass: 'from-emeraldBrand to-royal',
-        description: 'Manage your balance, send Pix transfers, earn automatic cashback, and check your statement in real time.',
-        highlights: [
-          { title: 'Instant Pix', desc: 'Send and receive funds anytime with immediate confirmation.' },
-          { title: 'Built-In Cashback', desc: 'Accumulate extra balance on purchases and services.' },
-          { title: 'Clear Statement', desc: 'View inflows, outflows, and bonuses by category.' }
-        ],
-        sampleItems: [
-          { label: 'Marketplace Cashback', meta: '+ R$ 23,19 credited today', tag: 'Inflow', color: 'bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300' },
-          { label: 'Pix Transfer', meta: 'Unified balance ready to use', tag: 'Global Pay', color: 'bg-royal/15 text-royal dark:text-blue-300' }
-        ]
-      }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => reg.unregister());
+      }).catch(() => {});
+    }
+
+    const USERS_KEY = 'supernova_full_users_v2';
+    const SESSION_KEY = 'supernova_full_session_v2';
+
+    const STORE_PRODUCTS = [
+      { id: 'p1', name: 'Fone Wireless Pro X', price: 289.90, cashback: 23.19, category: 'Áudio' },
+      { id: 'p2', name: 'Kit Organização & Setup', price: 154.00, cashback: 7.70, category: 'Casa & Office' },
+      { id: 'p3', name: 'Smartwatch Pulse S2', price: 349.00, cashback: 27.92, category: 'Wearables' },
+      { id: 'p4', name: 'Luminária LED Ambiente', price: 89.90, cashback: 4.50, category: 'Decoração' }
     ];
 
+    const DELIVERY_MENU = [
+      { id: 'd1', name: 'Combo Bistrô Artesanal', store: 'Bistrô Central', price: 42.90, eta: '25–35 min' },
+      { id: 'd2', name: 'Cesta Mercado Expresso', store: 'Supernova Market', price: 68.50, eta: '18–25 min' },
+      { id: 'd3', name: 'Pizza Margherita Grande', store: 'Forneria Napoli', price: 54.00, eta: '30–40 min' },
+      { id: 'd4', name: 'Kit Farmácia & Bem-estar', store: 'Drogaria 24h', price: 36.90, eta: '15–20 min' }
+    ];
+
+    const STREAM_CHANNELS = [
+      { id: 's1', title: 'Live Tech & Futuro • Canal Supernova', host: 'Estúdio Principal', duration: 'AO VIVO', likes: 128 },
+      { id: 's2', title: 'Supernova Cast #24 • Inovação & Negócios', host: 'Podcast Oficial', duration: '42:15', likes: 94 },
+      { id: 's3', title: 'Mix Lo-Fi para Foco & Código', host: 'Supernova Music', duration: '01:15:00', likes: 215 }
+    ];
+
+    const DEFAULT_STATE = {
+      balance: 2480.50,
+      statement: [
+        { id: 1, title: 'Cashback Marketplace', meta: 'Hoje • +5% recompensa', amount: '+ R$ 23,19', positive: true },
+        { id: 2, title: 'Bônus de Boas-vindas', meta: 'Crédito inicial Global Pay', amount: '+ R$ 100,00', positive: true }
+      ],
+      posts: [
+        {
+          id: 101,
+          author: 'Comunidade Supernova',
+          text: 'Bem-vindos! Publique novidades, comente nos posts, envie Pix e teste os pedidos na loja e delivery.',
+          tag: 'Oficial',
+          likes: 12,
+          comments: [{ author: 'Suporte', text: 'Todas as funções estão liberadas!' }]
+        }
+      ],
+      chatMessages: [
+        { sender: 'Assistente Supernova', text: 'Olá! Este chat está ativo. Envie uma mensagem ou teste uma transferência Pix.' }
+      ],
+      activeStreamIdx: 0,
+      isPlaying: false,
+      streamProgress: 34,
+      cart: [],
+      orders: [],
+      rides: [],
+      bookings: []
+    };
+
+    const modules = [
+      { id: 'social', name: 'Social', subtitle: 'Rede Social, Comentários & Chat', icon: 'message-circle', badge: 'Feed & Mensagens', accentClass: 'from-royal to-indigoBrand', description: 'Publique posts, curta, comente e converse em tempo real.' },
+      { id: 'streaming', name: 'Streaming', subtitle: 'Lives, Podcasts & Áudio', icon: 'tv', badge: 'Player Completo', accentClass: 'from-violetBrand to-magentaBrand', description: 'Escolha transmissões, controle reprodução e avance o player.' },
+      { id: 'ecommerce', name: 'Loja', subtitle: 'Marketplace com Carrinho', icon: 'shopping-bag', badge: 'Carrinho & Cashback', accentClass: 'from-indigoBrand to-violetBrand', description: 'Adicione produtos ao carrinho e finalize a compra com saldo Global Pay.' },
+      { id: 'delivery', name: 'Delivery', subtitle: 'Restaurantes, Mercado & Farmácia', icon: 'utensils', badge: 'Rastreamento ao Vivo', accentClass: 'from-coralBrand to-amberBrand', description: 'Peça itens com endereço de entrega e acompanhe cada etapa até chegar.' },
+      { id: 'mobility', name: 'Mobilidade', subtitle: 'Corridas Urbanas', icon: 'car', badge: 'Origem & Destino', accentClass: 'from-royal to-emeraldBrand', description: 'Informe origem e destino, escolha a categoria e acompanhe sua viagem.' },
+      { id: 'services', name: 'Serviços', subtitle: 'Profissionais & Agendamento', icon: 'wrench', badge: 'Data & Hora', accentClass: 'from-amberBrand to-coralBrand', description: 'Agende serviços escolhendo especialista, data e horário.' },
+      { id: 'finance', name: 'Global Pay', subtitle: 'Carteira Digital & Extrato', icon: 'landmark', badge: 'Pix & Histórico', accentClass: 'from-emeraldBrand to-royal', description: 'Gerencie seu saldo, envie Pix para outras contas, deposite e veja o extrato.' }
+    ];
+
+    let authMode = 'signin';
+    let currentUser = null;
+    let userState = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let activeModuleId = 'social';
-    let balance = 2480.50;
+
+    function safeIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
 
     function formatBRL(value) {
-      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function applySessionUI(user) {
-      const loginScreen = document.getElementById('loginScreen');
-      const appShell = document.getElementById('appShell');
-      const activeUserName = document.getElementById('activeUserName');
-      const heroWelcome = document.getElementById('heroWelcome');
-
-      if (user && user.name) {
-        activeUserName.textContent = user.name;
-        heroWelcome.textContent = `Welcome to Supernova, ${user.name}! Everything you need in one place.`;
-        loginScreen.classList.add('hidden');
-        appShell.classList.remove('hidden');
-      } else {
-        loginScreen.classList.remove('hidden');
-        appShell.classList.add('hidden');
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      } catch (_) {
+        return [];
       }
-      lucide.createIcons();
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('loginName').value.trim();
-      const email = document.getElementById('loginEmail').value.trim();
-      if (!name || !email) return;
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
 
-      const sessionData = { name, email };
-      localStorage.setItem('supernova_test_user', JSON.stringify(sessionData));
-      applySessionUI(sessionData);
+    function stateStorageKey(email) {
+      return `supernova_full_state_v2_${email.toLowerCase()}`;
+    }
+
+    function loadUserState(email) {
+      try {
+        const raw = localStorage.getItem(stateStorageKey(email));
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch (_) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function persistUserState() {
+      if (!currentUser || !currentUser.email) return;
+      localStorage.setItem(stateStorageKey(currentUser.email), JSON.stringify(userState));
+    }
+
+    function addStatement(title, meta, amountNum, positive) {
+      const prefix = positive ? '+ ' : '- ';
+      userState.statement.unshift({
+        id: Date.now() + Math.random(),
+        title,
+        meta,
+        amount: prefix + formatBRL(Math.abs(amountNum)),
+        positive
+      });
+      userState.statement = userState.statement.slice(0, 15);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isSignUp = mode === 'signup';
+      document.getElementById('tabSignIn').className = !isSignUp
+        ? 'py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+        : 'py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      document.getElementById('tabSignUp').className = isSignUp
+        ? 'py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+        : 'py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+
+      document.getElementById('nameFieldGroup').classList.toggle('hidden', !isSignUp);
+      document.getElementById('authName').required = isSignUp;
+      document.getElementById('authTitle').textContent = isSignUp ? 'Criar sua conta' : 'Entrar no Supernova';
+      document.getElementById('authSubtitle').textContent = isSignUp
+        ? 'Cadastre nome, e-mail e senha para abrir sua conta.'
+        : 'Use seu e-mail e senha para acessar sua conta.';
+      document.getElementById('authSubmitLabel').textContent = isSignUp ? 'Criar Conta' : 'Entrar';
+      document.getElementById('authError').textContent = '';
+      safeIcons();
+    }
+
+    document.getElementById('tabSignIn').addEventListener('click', () => setAuthMode('signin'));
+    document.getElementById('tabSignUp').addEventListener('click', () => setAuthMode('signup'));
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById('authError');
+      errorEl.textContent = '';
+
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const nameInput = document.getElementById('authName').value.trim();
+
+      if (password.length < 6) {
+        errorEl.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+        return;
+      }
+
+      const users = getUsers();
+
+      if (authMode === 'signup') {
+        if (!nameInput) {
+          errorEl.textContent = 'Digite seu nome completo.';
+          return;
+        }
+        if (users.some(u => u.email.toLowerCase() === email)) {
+          errorEl.textContent = 'Este e-mail já tem conta. Toque em "Entrar".';
+          return;
+        }
+        const newUser = { name: nameInput, email, password };
+        users.push(newUser);
+        saveUsers(users);
+        loginAs(newUser);
+      } else {
+        const found = users.find(u => u.email.toLowerCase() === email);
+        if (!found) {
+          errorEl.textContent = 'Conta não encontrada. Toque em "Criar Conta" primeiro.';
+          return;
+        }
+        if (found.password !== password) {
+          errorEl.textContent = 'Senha incorreta.';
+          return;
+        }
+        loginAs(found);
+      }
     });
 
+    function loginAs(user) {
+      currentUser = { name: user.name, email: user.email };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      userState = loadUserState(currentUser.email);
+      document.getElementById('authForm').reset();
+      applySessionUI();
+    }
+
     document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem('supernova_test_user');
-      applySessionUI(null);
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      applySessionUI();
+    });
+
+    function applySessionUI() {
+      const authScreen = document.getElementById('authScreen');
+      const appShell = document.getElementById('appShell');
+
+      if (currentUser && currentUser.name) {
+        document.getElementById('activeUserName').textContent = currentUser.name;
+        document.getElementById('heroWelcome').textContent = `Olá, ${currentUser.name}! Tudo o que você precisa em um só lugar.`;
+        document.getElementById('userPixKeyBadge').textContent = `Chave Pix: ${currentUser.email}`;
+        authScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        syncWalletUI();
+        renderTabs();
+        renderModuleDetail();
+      } else {
+        authScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        setAuthMode('signin');
+      }
+      safeIcons();
+    }
+
+    function syncWalletUI() {
+      document.getElementById('walletBalance').textContent = formatBRL(userState.balance);
+      persistUserState();
+    }
+
+    // Modal Pix
+    const pixModal = document.getElementById('pixModal');
+    document.getElementById('btnOpenPixModal').addEventListener('click', () => {
+      pixModal.classList.remove('hidden');
+      safeIcons();
+    });
+    document.getElementById('closePixModal').addEventListener('click', () => {
+      pixModal.classList.add('hidden');
+    });
+    document.getElementById('pixForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const recipient = document.getElementById('pixRecipient').value.trim();
+      const amount = parseFloat(document.getElementById('pixAmount').value);
+      if (!recipient || isNaN(amount) || amount <= 0) return;
+      if (amount > userState.balance) {
+        document.getElementById('walletFeedback').textContent = 'Saldo insuficiente no Global Pay.';
+        pixModal.classList.add('hidden');
+        return;
+      }
+
+      userState.balance = Number((userState.balance - amount).toFixed(2));
+      addStatement(`Pix enviado para ${recipient}`, 'Transferência instantânea', amount, false);
+
+      // Se o destinatário for outra conta cadastrada no mesmo aparelho, credita lá também
+      const users = getUsers();
+      const targetUser = users.find(u => u.email.toLowerCase() === recipient.toLowerCase() && u.email.toLowerCase() !== currentUser.email.toLowerCase());
+      if (targetUser) {
+        const targetState = loadUserState(targetUser.email);
+        targetState.balance = Number((targetState.balance + amount).toFixed(2));
+        targetState.statement.unshift({
+          id: Date.now() + 1,
+          title: `Pix recebido de ${currentUser.name}`,
+          meta: currentUser.email,
+          amount: `+ ${formatBRL(amount)}`,
+          positive: true
+        });
+        localStorage.setItem(stateStorageKey(targetUser.email), JSON.stringify(targetState));
+      }
+
+      syncWalletUI();
+      document.getElementById('walletFeedback').textContent = targetUser
+        ? `Pix de ${formatBRL(amount)} creditado na conta de ${targetUser.name}!`
+        : `Pix de ${formatBRL(amount)} enviado para ${recipient}!`;
+      pixModal.classList.add('hidden');
+      document.getElementById('pixForm').reset();
+      document.getElementById('pixAmount').value = '50.00';
+      if (activeModuleId === 'finance') renderModuleDetail();
+    });
+
+    // Modal Depositar
+    const depositModal = document.getElementById('depositModal');
+    document.getElementById('btnOpenDepositModal').addEventListener('click', () => {
+      depositModal.classList.remove('hidden');
+      safeIcons();
+    });
+    document.getElementById('closeDepositModal').addEventListener('click', () => {
+      depositModal.classList.add('hidden');
+    });
+    document.getElementById('depositForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('depositAmount').value);
+      if (isNaN(amount) || amount <= 0) return;
+      userState.balance = Number((userState.balance + amount).toFixed(2));
+      addStatement('Depósito na carteira', 'Crédito instantâneo', amount, true);
+      syncWalletUI();
+      document.getElementById('walletFeedback').textContent = `+ ${formatBRL(amount)} depositados com sucesso!`;
+      depositModal.classList.add('hidden');
+      if (activeModuleId === 'finance') renderModuleDetail();
+    });
+
+    document.getElementById('btnCashbackDemo').addEventListener('click', () => {
+      const bonus = 25;
+      userState.balance = Number((userState.balance + bonus).toFixed(2));
+      addStatement('Bônus Cashback', 'Recompensa Global Pay', bonus, true);
+      syncWalletUI();
+      document.getElementById('walletFeedback').textContent = '+ R$ 25,00 de bônus adicionados!';
+      if (activeModuleId === 'finance') renderModuleDetail();
     });
 
     function renderTabs() {
       const tabsContainer = document.getElementById('moduleTabs');
       tabsContainer.innerHTML = modules.map(mod => {
         const isActive = mod.id === activeModuleId;
+        const badgeCount = mod.id === 'ecommerce' && userState.cart.length ? ` (${userState.cart.length})` : '';
         return `
           <button type="button" data-mod="${mod.id}"
             class="mod-tab group text-left p-3.5 rounded-2xl border transition flex flex-col justify-between gap-2 ${
@@ -397,7 +609,7 @@
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${mod.accentClass} text-white flex items-center justify-center shadow-sm">
               <i data-lucide="${mod.icon}" class="w-4 h-4"></i>
             </div>
-            <span class="font-bold text-xs sm:text-sm leading-snug">${mod.name}</span>
+            <span class="font-bold text-xs sm:text-sm leading-snug">${mod.name}${badgeCount}</span>
           </button>
         `;
       }).join('');
@@ -410,7 +622,577 @@
         });
       });
 
-      lucide.createIcons();
+      safeIcons();
+    }
+
+    function renderModuleBody(mod) {
+      if (mod.id === 'social') {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <form id="postForm" class="space-y-2.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <textarea id="postInput" rows="2" required placeholder="Escreva uma publicação para o feed..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                  <select id="postTag" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                    <option value="Novidade">Novidade</option>
+                    <option value="Comunidade">Comunidade</option>
+                    <option value="Oferta">Oferta</option>
+                  </select>
+                  <button type="submit" class="px-5 py-2 rounded-xl hero-vibrant text-white font-bold text-xs">
+                    Publicar no Feed
+                  </button>
+                </div>
+              </form>
+
+              <div class="space-y-3">
+                ${userState.posts.map((p, idx) => `
+                  <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-extrabold text-indigoBrand dark:text-indigo-300">${p.author}</span>
+                          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-royal/15 text-royal dark:text-blue-300">${p.tag}</span>
+                        </div>
+                        <p class="text-sm mt-1">${p.text}</p>
+                      </div>
+                      <button data-like-post="${idx}" type="button"
+                        class="like-post-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold shrink-0">
+                        Curtir (${p.likes || 0})
+                      </button>
+                    </div>
+
+                    <div class="space-y-1.5 pl-3 border-l-2 border-slate-200 dark:border-slate-700">
+                      ${(p.comments || []).map(c => `
+                        <p class="text-xs text-slate-600 dark:text-slate-300"><strong>${c.author}:</strong> ${c.text}</p>
+                      `).join('')}
+                      <form data-comment-idx="${idx}" class="comment-form flex gap-2 pt-1">
+                        <input type="text" required placeholder="Comentar..."
+                          class="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
+                          Enviar
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Chat Rápido -->
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Chat Direto</h4>
+                <div class="space-y-2 max-h-60 overflow-y-auto">
+                  ${userState.chatMessages.map(m => `
+                    <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-xs">
+                      <span class="font-bold text-indigoBrand dark:text-indigo-300">${m.sender}: </span>
+                      <span>${m.text}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <form id="chatForm" class="flex gap-2">
+                <input id="chatInput" type="text" required placeholder="Digite no chat..."
+                  class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-bold">
+                  Enviar
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.id === 'streaming') {
+        const currentChannel = STREAM_CHANNELS[userState.activeStreamIdx] || STREAM_CHANNELS[0];
+        return `
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase text-fuchsia-400">${userState.isPlaying ? '● Reproduzindo agora' : '❚❚ Pausado'} • ${currentChannel.duration}</span>
+                  <h4 class="font-extrabold text-lg mt-0.5">${currentChannel.title}</h4>
+                  <p class="text-xs text-slate-300">${currentChannel.host}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btnTogglePlay" type="button" class="px-4 py-2 rounded-xl bg-violetBrand hover:opacity-95 text-white text-xs font-bold">
+                    ${userState.isPlaying ? 'Pausar' : 'Reproduzir'}
+                  </button>
+                  <button id="btnForwardStream" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
+                    +15%
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violetBrand to-magentaBrand transition-all" style="width: ${userState.streamProgress}%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-400">
+                  <span>Progresso</span>
+                  <span>${userState.streamProgress}%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${STREAM_CHANNELS.map((ch, idx) => `
+                <button data-stream-idx="${idx}" type="button"
+                  class="select-stream-btn text-left p-3.5 rounded-2xl border transition ${
+                    idx === userState.activeStreamIdx
+                      ? 'border-violetBrand bg-violetBrand/10'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-violetBrand/50'
+                  }">
+                  <p class="text-xs font-bold text-magentaBrand">${ch.duration}</p>
+                  <p class="font-bold text-sm mt-0.5">${ch.title}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${ch.host}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.id === 'ecommerce') {
+        const cartTotal = userState.cart.reduce((sum, item) => sum + item.price, 0);
+        const cartCashback = userState.cart.reduce((sum, item) => sum + item.cashback, 0);
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${STORE_PRODUCTS.map(prod => `
+                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase text-indigoBrand dark:text-indigo-300">${prod.category}</span>
+                    <p class="font-bold text-sm mt-0.5">${prod.name}</p>
+                    <p class="text-sm font-extrabold mt-1">${formatBRL(prod.price)}</p>
+                    <p class="text-xs text-emerald-600 dark:text-emerald-400">+${formatBRL(prod.cashback)} cashback</p>
+                  </div>
+                  <button data-add-cart="${prod.id}" type="button"
+                    class="add-cart-btn w-full py-2 rounded-xl bg-indigoBrand hover:opacity-95 text-white text-xs font-bold">
+                    Adicionar ao Carrinho
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Carrinho -->
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-sm">Seu Carrinho (${userState.cart.length})</h4>
+                ${userState.cart.length ? `<button id="btnClearCart" type="button" class="text-xs text-rose-500 font-semibold">Limpar</button>` : ''}
+              </div>
+
+              ${userState.cart.length ? `
+                <div class="space-y-2 max-h-48 overflow-y-auto">
+                  ${userState.cart.map((item, idx) => `
+                    <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700">
+                      <span class="font-semibold">${item.name}</span>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold">${formatBRL(item.price)}</span>
+                        <button data-rm-cart="${idx}" type="button" class="rm-cart-btn text-rose-500 font-bold">✕</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="border-t border-slate-200 dark:border-slate-700 pt-2.5 text-xs space-y-1">
+                  <div class="flex justify-between font-bold text-sm">
+                    <span>Total:</span>
+                    <span>${formatBRL(cartTotal)}</span>
+                  </div>
+                  <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+                    <span>Cashback de volta:</span>
+                    <span>+ ${formatBRL(cartCashback)}</span>
+                  </div>
+                </div>
+                <button id="btnCheckoutCart" type="button"
+                  class="w-full py-2.5 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-bold text-xs">
+                  Finalizar Compra com Global Pay
+                </button>
+              ` : `
+                <p class="text-xs text-slate-500 dark:text-slate-400">Seu carrinho está vazio. Adicione produtos ao lado para comprar.</p>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.id === 'delivery') {
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="deliveryAddress" type="text" value="Nilópolis, RJ • Endereço Principal"
+                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${DELIVERY_MENU.map(dish => `
+                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-bold text-coralBrand">${dish.store} • ${dish.eta}</span>
+                    <p class="font-bold text-sm">${dish.name}</p>
+                    <p class="text-xs font-extrabold mt-0.5">${formatBRL(dish.price)}</p>
+                  </div>
+                  <button data-order-id="${dish.id}" type="button"
+                    class="order-btn px-3.5 py-2 rounded-xl bg-coralBrand hover:opacity-95 text-white text-xs font-bold shrink-0">
+                    Pedir Agora
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            ${userState.orders.length ? `
+              <div class="space-y-2.5 pt-2">
+                <h4 class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Pedidos em Acompanhamento</h4>
+                ${userState.orders.map((o, idx) => `
+                  <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p class="font-bold text-sm">${o.item}</p>
+                      <p class="text-slate-500 dark:text-slate-400">Entrega: ${o.address}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300 font-bold">${o.status}</span>
+                      ${o.status !== 'Entregue' ? `
+                        <button data-advance-order="${idx}" type="button" class="advance-order-btn px-3 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold">
+                          Avançar Etapa
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      if (mod.id === 'mobility') {
+        return `
+          <div class="space-y-5">
+            <form id="rideForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="rideOrigin" type="text" required value="Nilópolis Centro" placeholder="Origem"
+                class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <input id="rideDest" type="text" required placeholder="Para onde você vai?"
+                class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <select id="rideTier" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                <option value="Supernova Comfort|18.90">Comfort • R$ 18,90</option>
+                <option value="Supernova Econômico|13.50">Econômico • R$ 13,50</option>
+                <option value="Supernova Moto|8.90">Moto • R$ 8,90</option>
+              </select>
+              <button type="submit" class="py-2.5 px-4 rounded-xl bg-royal hover:opacity-95 text-white font-bold text-sm">
+                Chamar Corrida
+              </button>
+            </form>
+
+            ${userState.rides.length ? `
+              <div class="space-y-2.5">
+                <h4 class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Suas Corridas</h4>
+                ${userState.rides.map((r, idx) => `
+                  <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p class="font-bold text-sm">${r.tier} • ${r.route}</p>
+                      <p class="text-slate-500 dark:text-slate-400">Status: ${r.status}</p>
+                    </div>
+                    ${r.status !== 'Viagem concluída' ? `
+                      <button data-finish-ride="${idx}" type="button" class="finish-ride-btn px-3 py-1.5 rounded-lg bg-emeraldBrand text-white font-bold">
+                        Concluir Viagem
+                      </button>
+                    ` : `<span class="font-bold text-emerald-600 dark:text-emerald-400">Concluída</span>`}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      if (mod.id === 'services') {
+        return `
+          <div class="space-y-5">
+            <form id="serviceForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <select id="serviceChoice" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                <option value="Suporte Técnico & TI|80.00">Suporte TI • R$ 80,00</option>
+                <option value="Design & Identidade Visual|120.00">Design • R$ 120,00</option>
+                <option value="Manutenção Residencial|95.00">Manutenção • R$ 95,00</option>
+              </select>
+              <input id="serviceDate" type="date" required
+                class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <input id="serviceTime" type="time" required value="14:00"
+                class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              <button type="submit" class="py-2.5 px-4 rounded-xl bg-violetBrand hover:opacity-95 text-white font-bold text-sm">
+                Agendar Serviço
+              </button>
+            </form>
+
+            ${userState.bookings.length ? `
+              <div class="space-y-2.5">
+                <h4 class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Agendamentos Confirmados</h4>
+                ${userState.bookings.map((b, idx) => `
+                  <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p class="font-bold text-sm">${b.service}</p>
+                      <p class="text-slate-500 dark:text-slate-400">Data: ${b.date} às ${b.time}</p>
+                    </div>
+                    <button data-cancel-booking="${idx}" type="button" class="cancel-booking-btn px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold">
+                      Cancelar
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // Global Pay extrato
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Extrato Completo Global Pay</h4>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Saldo: ${formatBRL(userState.balance)}</span>
+          </div>
+          ${userState.statement.map(tx => `
+            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm">${tx.title}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${tx.meta}</p>
+              </div>
+              <span class="font-extrabold text-sm ${tx.positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                ${tx.amount}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindModuleEvents(mod) {
+      if (mod.id === 'social') {
+        document.getElementById('postForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = document.getElementById('postInput').value.trim();
+          const tag = document.getElementById('postTag').value;
+          if (!text) return;
+          userState.posts.unshift({
+            id: Date.now(),
+            author: currentUser?.name || 'Membro',
+            text,
+            tag,
+            likes: 0,
+            comments: []
+          });
+          persistUserState();
+          renderModuleDetail();
+        });
+
+        document.querySelectorAll('.like-post-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-like-post'));
+            if (userState.posts[idx]) {
+              userState.posts[idx].likes = (userState.posts[idx].likes || 0) + 1;
+              persistUserState();
+              renderModuleDetail();
+            }
+          });
+        });
+
+        document.querySelectorAll('.comment-form').forEach(form => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const idx = Number(form.getAttribute('data-comment-idx'));
+            const input = form.querySelector('input');
+            const text = input.value.trim();
+            if (!text || !userState.posts[idx]) return;
+            userState.posts[idx].comments = userState.posts[idx].comments || [];
+            userState.posts[idx].comments.push({ author: currentUser?.name || 'Você', text });
+            persistUserState();
+            renderModuleDetail();
+          });
+        });
+
+        document.getElementById('chatForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('chatInput');
+          const text = input.value.trim();
+          if (!text) return;
+          userState.chatMessages.push({ sender: currentUser?.name || 'Você', text });
+          userState.chatMessages.push({ sender: 'Supernova Bot', text: `Mensagem recebida: "${text}"` });
+          userState.chatMessages = userState.chatMessages.slice(-12);
+          persistUserState();
+          renderModuleDetail();
+        });
+      }
+
+      if (mod.id === 'streaming') {
+        document.getElementById('btnTogglePlay')?.addEventListener('click', () => {
+          userState.isPlaying = !userState.isPlaying;
+          persistUserState();
+          renderModuleDetail();
+        });
+        document.getElementById('btnForwardStream')?.addEventListener('click', () => {
+          userState.streamProgress = userState.streamProgress >= 100 ? 10 : Math.min(100, userState.streamProgress + 15);
+          persistUserState();
+          renderModuleDetail();
+        });
+        document.querySelectorAll('.select-stream-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            userState.activeStreamIdx = Number(btn.getAttribute('data-stream-idx'));
+            userState.isPlaying = true;
+            userState.streamProgress = 12;
+            persistUserState();
+            renderModuleDetail();
+          });
+        });
+      }
+
+      if (mod.id === 'ecommerce') {
+        document.querySelectorAll('.add-cart-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-add-cart');
+            const prod = STORE_PRODUCTS.find(p => p.id === id);
+            if (!prod) return;
+            userState.cart.push(prod);
+            persistUserState();
+            renderTabs();
+            renderModuleDetail();
+          });
+        });
+
+        document.querySelectorAll('.rm-cart-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-rm-cart'));
+            userState.cart.splice(idx, 1);
+            persistUserState();
+            renderTabs();
+            renderModuleDetail();
+          });
+        });
+
+        document.getElementById('btnClearCart')?.addEventListener('click', () => {
+          userState.cart = [];
+          persistUserState();
+          renderTabs();
+          renderModuleDetail();
+        });
+
+        document.getElementById('btnCheckoutCart')?.addEventListener('click', () => {
+          const total = userState.cart.reduce((s, i) => s + i.price, 0);
+          const cashback = userState.cart.reduce((s, i) => s + i.cashback, 0);
+          if (total <= 0) return;
+          if (userState.balance < total) {
+            document.getElementById('walletFeedback').textContent = 'Saldo insuficiente no Global Pay para finalizar o carrinho.';
+            return;
+          }
+          userState.balance = Number((userState.balance - total + cashback).toFixed(2));
+          addStatement(`Compra Loja (${userState.cart.length} itens)`, `Cashback +${formatBRL(cashback)}`, total, false);
+          userState.cart = [];
+          syncWalletUI();
+          document.getElementById('walletFeedback').textContent = `Compra concluída! +${formatBRL(cashback)} de cashback na carteira.`;
+          renderTabs();
+          renderModuleDetail();
+        });
+      }
+
+      if (mod.id === 'delivery') {
+        document.querySelectorAll('.order-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-order-id');
+            const dish = DELIVERY_MENU.find(d => d.id === id);
+            const address = document.getElementById('deliveryAddress')?.value.trim() || 'Endereço principal';
+            if (!dish) return;
+            if (userState.balance < dish.price) {
+              document.getElementById('walletFeedback').textContent = 'Saldo insuficiente para pedir no Delivery.';
+              return;
+            }
+            userState.balance = Number((userState.balance - dish.price).toFixed(2));
+            addStatement(`Delivery: ${dish.name}`, dish.store, dish.price, false);
+            userState.orders.unshift({ item: `${dish.name} • ${formatBRL(dish.price)}`, address, status: 'Em preparo' });
+            syncWalletUI();
+            document.getElementById('walletFeedback').textContent = `Pedido "${dish.name}" enviado!`;
+            renderModuleDetail();
+          });
+        });
+
+        document.querySelectorAll('.advance-order-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-advance-order'));
+            const order = userState.orders[idx];
+            if (!order) return;
+            order.status = order.status === 'Em preparo' ? 'Saiu para entrega' : 'Entregue';
+            persistUserState();
+            renderModuleDetail();
+          });
+        });
+      }
+
+      if (mod.id === 'mobility') {
+        document.getElementById('rideForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const origin = document.getElementById('rideOrigin').value.trim();
+          const dest = document.getElementById('rideDest').value.trim();
+          const [tierName, priceStr] = document.getElementById('rideTier').value.split('|');
+          const price = parseFloat(priceStr);
+          if (!origin || !dest || isNaN(price)) return;
+          if (userState.balance < price) {
+            document.getElementById('walletFeedback').textContent = 'Saldo insuficiente para chamar corrida.';
+            return;
+          }
+          userState.balance = Number((userState.balance - price).toFixed(2));
+          addStatement(`Corrida: ${tierName}`, `${origin} → ${dest}`, price, false);
+          userState.rides.unshift({
+            tier: `${tierName} (${formatBRL(price)})`,
+            route: `${origin} → ${dest}`,
+            status: 'Motorista a caminho'
+          });
+          syncWalletUI();
+          document.getElementById('walletFeedback').textContent = `Motorista ${tierName} a caminho!`;
+          renderModuleDetail();
+        });
+
+        document.querySelectorAll('.finish-ride-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-finish-ride'));
+            if (userState.rides[idx]) {
+              userState.rides[idx].status = 'Viagem concluída';
+              persistUserState();
+              renderModuleDetail();
+            }
+          });
+        });
+      }
+
+      if (mod.id === 'services') {
+        const dateInput = document.getElementById('serviceDate');
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().split('T')[0];
+        }
+        document.getElementById('serviceForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const [svcName, priceStr] = document.getElementById('serviceChoice').value.split('|');
+          const price = parseFloat(priceStr);
+          const date = document.getElementById('serviceDate').value;
+          const time = document.getElementById('serviceTime').value;
+          if (userState.balance < price) {
+            document.getElementById('walletFeedback').textContent = 'Saldo insuficiente para agendar serviço.';
+            return;
+          }
+          userState.balance = Number((userState.balance - price).toFixed(2));
+          addStatement(`Serviço: ${svcName}`, `${date} às ${time}`, price, false);
+          userState.bookings.unshift({ service: `${svcName} (${formatBRL(price)})`, date, time });
+          syncWalletUI();
+          document.getElementById('walletFeedback').textContent = `Serviço "${svcName}" agendado!`;
+          renderModuleDetail();
+        });
+
+        document.querySelectorAll('.cancel-booking-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-cancel-booking'));
+            userState.bookings.splice(idx, 1);
+            persistUserState();
+            renderModuleDetail();
+          });
+        });
+      }
     }
 
     function renderModuleDetail() {
@@ -437,66 +1219,24 @@
             ${mod.description}
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            ${mod.highlights.map(h => `
-              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                <h4 class="font-bold text-sm mb-1">${h.title}</h4>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${h.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="space-y-2.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Active highlights
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${mod.sampleItems.map(item => `
-                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                  <div>
-                    <p class="font-semibold text-sm">${item.label}</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">${item.meta}</p>
-                  </div>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ${item.color}">
-                    ${item.tag}
-                  </span>
-                </div>
-              `).join('')}
-            </div>
+          <div class="space-y-4">
+            ${renderModuleBody(mod)}
           </div>
         </div>
       `;
 
-      lucide.createIcons();
+      bindModuleEvents(mod);
+      safeIcons();
     }
 
-    const balanceEl = document.getElementById('walletBalance');
-    const feedbackEl = document.getElementById('walletFeedback');
-
-    document.getElementById('btnPixDemo').addEventListener('click', () => {
-      if (balance >= 50) {
-        balance -= 50;
-        balanceEl.textContent = formatBRL(balance);
-        feedbackEl.textContent = 'Simulated Pix of R$ 50,00 sent!';
-      } else {
-        feedbackEl.textContent = 'Insufficient balance for R$ 50,00 simulation.';
-      }
-    });
-
-    document.getElementById('btnCashbackDemo').addEventListener('click', () => {
-      balance += 25;
-      balanceEl.textContent = formatBRL(balance);
-      feedbackEl.textContent = '+ R$ 25,00 bonus added to Global Pay!';
-    });
-
     const themeToggle = document.getElementById('themeToggle');
-    const loginThemeToggle = document.getElementById('loginThemeToggle');
+    const authThemeToggle = document.getElementById('authThemeToggle');
     function updateThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
       const iconMarkup = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
       if (themeToggle) themeToggle.innerHTML = iconMarkup;
-      if (loginThemeToggle) loginThemeToggle.innerHTML = iconMarkup;
-      lucide.createIcons();
+      if (authThemeToggle) authThemeToggle.innerHTML = iconMarkup;
+      safeIcons();
     }
 
     function toggleTheme() {
@@ -505,26 +1245,22 @@
     }
 
     themeToggle.addEventListener('click', toggleTheme);
-    loginThemeToggle.addEventListener('click', toggleTheme);
+    authThemeToggle.addEventListener('click', toggleTheme);
 
-    let savedUser = null;
+    let savedSession = null;
     try {
-      savedUser = JSON.parse(localStorage.getItem('supernova_test_user'));
+      savedSession = JSON.parse(localStorage.getItem(SESSION_KEY));
     } catch (_) {
-      savedUser = null;
+      savedSession = null;
     }
 
-    renderTabs();
-    renderModuleDetail();
+    if (savedSession && savedSession.email) {
+      currentUser = savedSession;
+      userState = loadUserState(savedSession.email);
+    }
+
     updateThemeIcon();
-    applySessionUI(savedUser);
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js')
-          .catch((err) => console.error('Service Worker registration failed:', err));
-      });
-    }
+    applySessionUI();
   </script>
 </body>
 </html>
